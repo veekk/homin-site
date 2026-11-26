@@ -407,6 +407,44 @@ sudo modprobe v4l2loopback</code></pre>
   </div>
 
   <div class="topic">
+  <h3 id="connect-youtube">YouTube Live (optional)</h3>
+  <p>If you stream to YouTube too, Homin follows that broadcast and puts its chat beside Twitch's. YouTube gives each Google
+    project 10,000 units a day, too few to share, so every streamer makes their own project. It's free and takes ten minutes;
+    Google's console is in English, so its words are kept as they are. Settings › Connections › <span class="ui">YouTube Live</span>,
+    <span class="ui">Open Google Cloud</span>:</p>
+  <ol class="steps">
+    <li>The project is picked at the top left: <b>My First Project</b> will do, or make a new one (any name).</li>
+    <li>In <b>APIs &amp; Services › Library</b> find <b>YouTube Data API v3</b> and press <b>Enable</b>.</li>
+    <li>Press <b>Configure consent screen</b> (it opens <b>Google Auth Platform</b>), then <b>Get started</b>: any app name,
+      your email as the support email, audience <b>External</b>, your email as the contact, agree, <b>Create</b>.</li>
+    <li>Under <b>Audience</b> press <b>Publish app</b> and confirm. An app left in <b>Testing</b> signs you out every 7 days.
+      Google doesn't need to check it: it's used by you alone.</li>
+    <li>Under <b>Clients</b> press <b>Create client</b>, type <b>Desktop app</b>, any name, <b>Create</b>. Copy the
+      <b>Client ID</b> and <b>Client secret</b> into the card at once — Google shows the secret only then (lost it? add a new
+      secret to the same client) — and press <span class="ui">Save</span>. The secret goes to the system's keyring.</li>
+    <li>Press <span class="ui">Sign in with Google</span> and pick the account that owns the channel (for a brand channel, the
+      channel itself). Google says <b>Google hasn't verified this app</b>: it's your own, so press <b>Advanced</b>, then
+      <b>Go to …</b>, and allow access.</li>
+  </ol>
+  <p>The card then shows the channel and today's units. A sign-in from before Homin could set titles only reads: the card asks you to
+    sign in once more.</p>
+  <ul>
+    <li><b>One stream.</b> Twitch and YouTube live together are one stream: the Discord announcement and the
+      “stream starting” rules happen once, and a platform dropping for a moment doesn't end it. A stream on YouTube alone counts too.</li>
+    <li><b>Its chat</b> is in Homin's chat, TTS and the chat overlay next to Twitch's, each message with its platform's icon once
+      two are connected. A YouTube message's Reply, Delete, Timeout and Ban act on YouTube (a ban asks first), and
+      <span class="ui">TTS for this viewer…</span> keeps a voice for them as on Twitch.</li>
+    <li><b>Homin in YouTube's chat</b> on the card ticks what Homin writes there by itself: the chat bot's answers, timed messages and ad notices,
+      redeems' messages, giveaways, what you type. All start off: a message costs 20 of the day's units (a timeout or ban 200), and Homin stops
+      writing at 1,500 left so the chat keeps being read. With two platforms, a button by the chat's input picks where what you type goes.</li>
+    <li><b>One title:</b> the title set in Stream Info goes to the YouTube broadcast too (the live one, or else the next scheduled); a tick in the
+      window leaves YouTube's title alone.</li>
+    <li><b>Super Chats, members and gifts</b> show in Activity and have their own alert, spoken line and script under <b>YouTube</b> on the
+      <a href="#events">Events</a> page. A Super Chat is the viewer's money in their currency (<code>{money}</code>), never bits; “at least”
+      amounts count only Super Chats in your <span class="ui">Super Chat currency</span>, set on this card.</li>
+  </ul>
+  </div>
+  <div class="topic">
   <h3 id="connect-spotify">Spotify (optional)</h3>
   <p>Only needed if you want Spotify songs in the queue. It takes Premium, and the songs play in your Spotify
     app, so it has to be open.</p>
@@ -508,6 +546,8 @@ sudo modprobe v4l2loopback</code></pre>
       <code>12:34 Boss</code>…): the category at the start, each category change and each stream marker. If Twitch still has the
       past broadcast, its markers are used — the ones moderators placed with <code>/marker</code> too. YouTube shows chapters from three on,
       each at least 10 seconds long.</li>
+    <li>With YouTube live beside Twitch, it says what each platform did: its chat, how long it was live and its title, YouTube's members,
+      gifts and Super Chats (the money per currency) on a line of their own. The tiles stay the whole stream's.</li>
   </ul>
   </div>
 
@@ -645,6 +685,10 @@ sudo modprobe v4l2loopback</code></pre>
     <li><b>Counters</b> (deaths, wins, cups of tea…): − and + count, a click on the name renames it, sets the number, deletes it
       or takes it off the stream; <span class="ui">New counter…</span> in the pencil adds one (up to 20). The hotkeys
       <span class="ui">Counter +1</span> and Counter −1 count the one picked — from inside a game too.</li>
+    <li><b>A camera framed differently in each scene</b> (a game's nested scene with its frame, the bare camera while chatting)? The pencil's
+      <span class="ui">New switch across scenes…</span> makes one button over all of them: pick the source it shows or hides in each scene.
+      One press changes every scene at once, so the camera stays as you left it when the scene changes, and can be turned off ahead of time from
+      Starting soon. It's one key on the deck and one button on the phone remote.</li>
   </ul>
   </div>
 
@@ -656,6 +700,10 @@ sudo modprobe v4l2loopback</code></pre>
   <p>Right-click a follow, sub, bits or raid — <span class="ui">Show alert on stream</span>: for an event that
     came while alerts were off, or came back into Activity after a restart. Twitch sometimes doesn't send a follow
     live; while you're live, Homin reads the newest followers every minute and shows a missed one itself, once.</p>
+  <p>The stream starting and ending is a red <b>Stream</b> line (<b>Stream</b> went live · its category), games have a gamepad and their own
+    <span class="ui">game</span> filter, Discord's lines its logo and a <span class="ui">discord</span> filter (<b>Discord</b> announcement posted ·
+    the channel, or not posted with the reason). With YouTube connected, its Super Chats (in a colour of their own), members and gifts are here too,
+    and with two platforms each line shows its platform's icon.</p>
   <ul>
     <li><b>Hype Train and goals</b> — the train at the top of the panel with its level, how much to the next one, the time and who gave the most; it stays
       a minute and a half after the end. The creator goals from Twitch's dashboard (followers, subscribers, bits…) — each with a bar.</li>
@@ -669,7 +717,7 @@ sudo modprobe v4l2loopback</code></pre>
   <div class="topic">
   <h3 id="control-game">The game and the stream set up for it (Linux)</h3>
   <p>Homin sees a game start from Steam (native or through Proton) or from Faugus Launcher, and Activity says
-    <b>Playing …</b>, then <b>Stopped playing …</b> with how long. A game Battle.net or another launcher in Faugus starts is named
+    a line of its own with a gamepad: <b>Path of Exile</b> launched · Steam, and when it closes, how long you played. A game Battle.net or another launcher in Faugus starts is named
     by its folder (World of Warcraft). Homin only looks at which programs are running; it sends the game nothing.</p>
   <ul>
     <li><b>A card</b> (and a desktop notification while the window is behind the game) offers the Twitch category found by the game's
@@ -679,6 +727,8 @@ sudo modprobe v4l2loopback</code></pre>
     <li>Settings › Behaviour › <span class="ui">When a game starts</span>: no card, apply remembered choices without asking, or forget
       the games. To switch it off entirely: Settings › Features › <span class="ui">Game detection</span>.</li>
     <li>A rule on the Redeems page can start with a game too (<a href="#redeems-rules">below</a>).</li>
+    <li>A game closed and started again within 3 minutes is one session: a crash or a restart adds no lines, doesn't offer the card again and
+      doesn't run a rule twice; a rule on a game closing waits those 3 minutes.</li>
   </ul>
   </div>
 </article>
@@ -839,6 +889,12 @@ sudo modprobe v4l2loopback</code></pre>
     <li><b>A layout's ⋯ menu:</b> <span class="ui">Update from what's on now</span>, <span class="ui">Repair…</span> (what's gone and how
       to fix it), <span class="ui">Duplicate</span>, <span class="ui">Icon…</span> (an app icon or a picture of yours, like
       a spec's icon), <span class="ui">Button on the Control Center</span>, the order, renaming, deleting.</li>
+    <li><b>By game:</b> layouts that switch to the same scene are one game's. The On Stream card shows only the game on now (a menu above picks another),
+      as icons when each has a picture; the <span class="ui">Layout 1–4</span> hotkeys are that game's first four, and two more go to its next and
+      previous layout. Picked on Be right back or Starting soon, a layout changes its sources and leaves you on that scene, so a spec can be chosen
+      ahead of time. When a game starts, its card offers the layout you used last in it.</li>
+    <li><span class="ui">Copy to the game's other layouts…</span> in the ⋯ menu: tick a source's place, the Now playing card's size and shape,
+      or a preset, and it goes into the specs you tick.</li>
   </ul>
   </div>
 
@@ -1105,6 +1161,9 @@ sudo modprobe v4l2loopback</code></pre>
   </ol>
   <p>The player stays in charge: the page plays the same song, pauses and seeks along with it. The player's slider is now only
     for you; <span class="ui">Volume on stream</span> sets what viewers hear. Spotify songs play in Spotify and don't come in here.</p>
+  <p>Overlays › Music says what reaches the stream right now and what you hear, and warns when OBS still captures the player too.
+    <span class="ui">Add to OBS</span> switches the songs on as well. Its volume has two sliders, on the page and behind the player's volume button:
+    <span class="ui">On stream</span>, with a mute of its own, and <span class="ui">You hear</span>.</p>
   </div>
 </article>
 
@@ -1234,6 +1293,9 @@ sudo modprobe v4l2loopback</code></pre>
     <li><b>What's deleted isn't read.</b> A message a moderator deleted leaves the queue or is cut off; a ban or timeout does the
       same for all of that viewer's messages, a chat clear for everyone's. Redeems and events stay.</li>
     <li>Follows, subs, bits and raids are spoken by each event's <a href="#events">Read aloud</a> card.</li>
+    <li><b>TTS as a browser source</b> — Overlays › TTS plays every line in an OBS browser source too (off at first): OBS needs no audio capture
+      of Homin, so it works with OBS on another PC, and the stream gets the speech at its own volume. <span class="ui">Hear it on this PC</span>
+      off leaves it to the stream alone. Remove what captured Homin TTS, or viewers hear it twice; both pages warn about it.</li>
   </ul>
   </div>
   <div class="topic">
@@ -1279,6 +1341,9 @@ sudo modprobe v4l2loopback</code></pre>
   <h2>Events</h2>
   <p>Everything that happens on a follow, sub, resub and gift sub, bits, Power-up, raid and Hype Train. On the left are
     <b>General</b> and the events with icons of what each does; in the middle, the one picked; on the right, the recent alerts.</p>
+  <p>A viewer sharing their <b>watch streak</b> in chat is an event too: an alert with bigger alerts from a number of streams in a row, a spoken
+    line that reads their message, a script (<code>TC_STREAMS</code>); the alert and the line start off. With <a href="#connect-youtube">YouTube Live</a>
+    set up, the <b>YouTube</b> group has Super Chats, new members, membership milestones and gifted memberships.</p>
   <figure><img src="events.png" alt="The Events page" loading="lazy"><figcaption>Events with icons of what they do</figcaption></figure>
   <div class="topic">
   <h3 id="events-general">General and presets</h3>
@@ -1530,6 +1595,7 @@ sudo modprobe v4l2loopback</code></pre>
     <tr><td><code>counters</code></td><td class="wrap">counters, a line each, in a corner</td></tr>
     <tr><td><code>voice</code></td><td class="wrap">who's in your Discord voice channel (see <a href="#discord-voice">Discord</a>)</td></tr>
     <tr><td><code>music</code></td><td class="wrap">nothing visible: the player's songs for the stream's sound</td></tr>
+    <tr><td><code>tts</code></td><td class="wrap">nothing visible: every line TTS reads, for the stream's sound (see <a href="#tts-playback">TTS</a>)</td></tr>
   </table></div>
   <p>Alerts, chat, redeems, the countdown, the Hype Train and counters cover the whole frame and place themselves, so their source is
     the canvas's size. The player and queue are cards with their own size: <b>+</b> puts them in the top-left corner, then move them in OBS.
@@ -1657,6 +1723,8 @@ sudo modprobe v4l2loopback</code></pre>
     picture. It's updated when the title or category changes, and marked ended with its length after the stream.
     A stream that drops and comes back within ten minutes keeps the same message — nobody is pinged twice. If Discord
     can't be reached, Homin tries again after 30 s, 1 and 2 minutes. <span class="ui">Post a test announcement</span> posts without mentions.</p>
+  <p>While YouTube is live too, the message can carry the YouTube broadcast's link (on at first); YouTube going live after Twitch adds it, and
+    <code>{youtube_url}</code> puts it in the text.</p>
   </div>
   <div class="topic">
   <h3 id="discord-more">Clips, summary, redeems, voice</h3>
