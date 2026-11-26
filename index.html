@@ -592,7 +592,9 @@
         <a class="btn ghost" data-exp="windows-portable" href="https://github.com/veekk/homin-site/releases">Windows без встановлення <small>.zip</small></a>
         <a class="btn ghost" data-exp="linux-appimage" href="https://github.com/veekk/homin-site/releases">Linux: AppImage <small>x86_64</small></a>
         <a class="btn ghost" data-exp="linux-tar" href="https://github.com/veekk/homin-site/releases">Linux: архів теки <small>.tar.gz</small></a>
+        <a class="btn ghost" data-mac="1.0.0rc24" href="https://github.com/veekk/homin-site/releases/download/v1.0.0rc24/Homin-1.0.0rc24-macos-arm64.dmg" download>macOS: тестова збірка <small>Apple Silicon · .dmg · 66 МБ</small></a>
       </div>
+      <p data-mac="1.0.0rc24">Збірка для Mac — тестова: її ще не пробували на справжньому Mac і її не підписано Apple, тож першого разу клацніть Гомін правою кнопкою › Відкрити. Оновлення на Mac поки не пропонуються.</p>
     </div>
     <p class="dl-note reveal">Гомін сам скаже, коли вийде нова версія (Налаштування › Оновлення).
       Усі версії, що нового й контрольні суми SHA-256 — на <a href="https://github.com/veekk/homin-site/releases">сторінці випусків</a>.</p>
@@ -662,6 +664,8 @@ fetch("latest.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).th
     a.setAttribute("download", "");
     if (f.size) a.querySelector("small").textContent += " · " + Math.round(f.size / 1e6) + " МБ";
   }
+  // the Mac test build is uploaded by hand next to one version; latest.json has no Mac file yet
+  for (const el of document.querySelectorAll("[data-mac]")) if (el.dataset.mac !== exp.version) el.remove();
   document.getElementById("dlExperimental").hidden = false;
 }).catch(() => {});
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
