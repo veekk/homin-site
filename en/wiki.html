@@ -353,8 +353,9 @@ sudo modprobe v4l2loopback</code></pre>
     <li><b>OBS</b> — the WebSocket server, the password and connecting; when it fails, the wizard says why.</li>
     <li><b>Overlays</b> — pick a scene and the overlays, and <span class="ui">Add to the scene</span> adds them to OBS at the right size.</li>
     <li><b>Text to speech</b> — the engine (Supertonic 3, suggested, Piper, StyleTTS2, RAD-TTS++, the system's voices or “Not now”), installing it, the voice, a test and the sound for
-      OBS. The wizard checks by itself whether OBS hears the speech.</li>
-    <li><b>More</b> — Discord, Spotify, donatik.ua and bringing things over from other apps (all optional).</li>
+      OBS: one button adds the source that captures it (on a Mac, the TTS overlay). The wizard checks by itself whether OBS hears the speech.</li>
+    <li><b>More</b> — Discord, Spotify, donatik.ua and bringing things over from other apps in place; YouTube Live and Pear Desktop close
+      the wizard and open their card (all optional). What is switched off in Settings › Features the wizard leaves out.</li>
     <li><b>Done</b> — how Homin starts and closes, and what's ready.</li>
   </ol>
   <p>Any step can be put off (<span class="ui">Later</span>), or all of it skipped. Settings › Data ›
@@ -454,8 +455,24 @@ sudo modprobe v4l2loopback</code></pre>
     <li>Paste the <b>Client ID</b> into the card and click <span class="ui">Sign in</span>.</li>
     <li>Player › <span class="ui">Playback</span>: turn on <span class="ui">Play Spotify songs from the queue</span>.</li>
   </ol>
-  <p>For viewers to hear Spotify: on Linux add it to the <a href="#player-mix">music mix</a>, elsewhere as a sound source
-    in OBS. Check Spotify's and Twitch's music rules first.</p>
+  <p>For viewers to hear Spotify: on Linux and Windows add it to the <a href="#player-mix">music mix</a>, on a Mac as a sound source
+    in OBS. Check Spotify's and Twitch's music rules first. The player's volume and Mute set Spotify's too; the link button by the
+    volume slider (or the switch beside <span class="ui">Play Spotify songs from the queue</span>) lets Spotify keep its own.</p>
+  </div>
+  <div class="topic">
+  <h3 id="connect-pear">Pear Desktop for YouTube Music Premium (optional)</h3>
+  <p>With YouTube Music Premium, YouTube songs from the queue can play in Pear Desktop, the YouTube Music app, in your own
+    account instead of Homin's player: no ads and no bot checks. Homin talks to it through Pear's <b>API Server</b> plugin,
+    on this PC only.</p>
+  <ol class="steps">
+    <li>Install Pear Desktop (a button on the card), or choose its program (an AppImage or a portable .exe).</li>
+    <li>Settings › Connections › <span class="ui">Pear Desktop</span>: turn it on and press <b>Allow</b> in Pear's window.
+      The card says what in Pear's API Server settings stands in the way.</li>
+  </ol>
+  <p>Search and song details go through Pear too, and the player shows Pear's logo for such a song. Music you start in Pear
+    yourself shows in the player, as Spotify's does: requests wait for its song or stop it, and Pear carries on after them. A video
+    YouTube Music can't play plays in Homin's own player. It starts switched off. For viewers to hear Pear: the
+    <a href="#player-mix">music mix</a>.</p>
   </div>
 
   <div class="topic">
@@ -715,10 +732,11 @@ sudo modprobe v4l2loopback</code></pre>
   </div>
 
   <div class="topic">
-  <h3 id="control-game">The game and the stream set up for it (Linux)</h3>
+  <h3 id="control-game">The game and the stream set up for it (Linux, Windows)</h3>
   <p>Homin sees a game start from Steam (native or through Proton) or from Faugus Launcher, and Activity says
     a line of its own with a gamepad: <b>Path of Exile</b> launched · Steam, and when it closes, how long you played. A game Battle.net or another launcher in Faugus starts is named
-    by its folder (World of Warcraft). Homin only looks at which programs are running; it sends the game nothing.</p>
+    by its folder (World of Warcraft). On Windows: Steam games (on any drive), Epic, GOG, Battle.net, EA app and Ubisoft Connect
+    ones, from those stores' lists of installed games. Homin only looks at which programs are running; it sends the game nothing.</p>
   <ul>
     <li><b>A card</b> (and a desktop notification while the window is behind the game) offers the Twitch category found by the game's
       name. <span class="ui">Change…</span> picks another category, a title and a <a href="#layouts">layout</a>; what you apply is
@@ -1131,7 +1149,7 @@ sudo modprobe v4l2loopback</code></pre>
   </div>
 
   <div class="topic">
-  <h3 id="player-mix">The music mix (Linux)</h3>
+  <h3 id="player-mix">The music mix (Linux, Windows)</h3>
   <p>Player › Player settings › Music on stream › <span class="ui">Mix the music into one sound device</span> adds a
     <i>Homin Music</i> sound device. Homin's player and the programs you turn on under it (Spotify, Pear Desktop for YouTube Music, anything)
     move into it each time they start playing, and you hear everything in your speakers or headphones.</p>
@@ -1147,6 +1165,9 @@ sudo modprobe v4l2loopback</code></pre>
   <p>The device stays while Homin is closed, so a restart doesn't pull the music off the stream; turning the mix off removes it.
     It needs <code>pactl</code> (pipewire-pulse or PulseAudio). YouTube Music in a browser tab moves the whole browser — with
     Pear Desktop it doesn't.</p>
+  <p><b>Windows</b> (10 version 2004 or newer, nothing to install): Homin records the programs you switch on as they play, and the
+    <i>Music</i> browser source (Overlays › Music) plays them next to the player's songs. You keep hearing them as before; the
+    stream gets the Music source's volume. It starts switched off.</p>
   </div>
 
   <div class="topic">
@@ -1396,7 +1417,7 @@ sudo modprobe v4l2loopback</code></pre>
       refunds) sections are folded into a summary line — “500 points · Song Request · on Twitch”.
       <span class="ui">Test Redeem</span> runs it without spending points.</li>
     <li><span class="ui">Started by</span> — what else starts the rule besides a reward: a chat command, a channel event, the stream
-      starting or ending, a key of its own, or (Linux) <span class="ui">A game starts or closes</span> — any game, or one picked from the
+      starting or ending, a key of its own, or (Linux, Windows) <span class="ui">A game starts or closes</span> — any game, or one picked from the
       installed and played ones; <code>{game}</code> is its name, <code>{minutes}</code> how long it was played. A rule without a reward
       is an automation.</li>
     <li><b>On the right</b> — the actions: sounds, pictures, GIFs, videos, full-screen effects, TTS, messages to chat and Discord, webhooks,
@@ -1846,6 +1867,8 @@ curl -H "Authorization: Bearer TOKEN" http://127.0.0.1:9863/api/deck/state
     <div><b>Data</b>bringing things over from other apps, export and import, the data folder and where secrets are kept, Run setup again</div>
     <div><b>Hotkeys and Logs</b>keys (click a field and press new ones; Backspace clears), what happened, <span class="ui">Problem report…</span></div>
   </div>
+  <p>A <b>?</b> sits beside the trickier settings: click it for a few sentences on what the setting does (reward conditions,
+    the TTS queue limits, a browser source's sound, which way a game overlay part grows and more).</p>
   </div>
   <div class="topic">
   <h3 id="settings-updates">Updates</h3>
@@ -1864,6 +1887,8 @@ curl -H "Authorization: Bearer TOKEN" http://127.0.0.1:9863/api/deck/state
       real PCs and cleared by Microsoft's review for Windows Defender; <span class="ui">Experimental</span> gets each one as soon as it is
       out. Copies running a withdrawn build say so. Going back to Stable never installs an older version by itself: wait for a newer
       stable one. If you do start an older version, Homin first keeps a copy of the newer one's settings.</li>
+    <li><span class="ui">Worth a look</span>: on the experimental channel, the first start of a new build shows a few of its new
+      things once, each with a button that takes you there. It never opens while you're live.</li>
   </ul>
   </div>
   <div class="topic">
@@ -1929,7 +1954,7 @@ curl -H "Authorization: Bearer TOKEN" http://127.0.0.1:9863/api/deck/state
   </div>
   <div class="topic">
   <h3 id="trouble-quiet">I want the music quieter for me, but not for viewers</h3>
-  <p>On Linux — the <a href="#player-mix">music mix</a>: You hear changes only your volume. Elsewhere —
+  <p>On Linux and Windows — the <a href="#player-mix">music mix</a>: You hear changes only your volume. Elsewhere —
     <a href="#player-browser">music through a browser source</a>.</p>
   </div>
   <div class="topic">
@@ -2001,7 +2026,7 @@ curl -H "Authorization: Bearer TOKEN" http://127.0.0.1:9863/api/deck/state
       while it plays (about 1.5 Mbit/s at 480p). It waits out Twitch's ads rather than showing them.</li>
     <li><b>Screen shake</b> moves only the redeem overlay's content: a browser source can't move OBS's other sources.</li>
     <li><b>The phone remote</b> — on the same network only, plain HTTP.</li>
-    <li><b>Windows:</b> the installer isn't signed; Always show in OBS for TTS is Linux-only; the music mix is Linux-only.</li>
+    <li><b>Windows:</b> the installer isn't signed; Always show in OBS for TTS is Linux-only; game detection and the music mix haven't been tried on a real Windows PC yet.</li>
   </ul>
   </div>
   <div class="topic">

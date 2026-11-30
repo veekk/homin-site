@@ -480,10 +480,27 @@
   </div>
 </section>
 
-<!-- ============================================================ new: YouTube Live -->
-<section id="youtube">
+<!-- ============================================================ new: YouTube Music in Pear, Windows -->
+<section id="pear">
   <div class="wrap">
     <div class="kicker reveal">Нове</div>
+    <h2 class="reveal d1">YouTube Music без реклами — <span class="grad">і Windows наздоганяє</span></h2>
+    <p class="lead2 reveal d2" style="margin-bottom:28px">Замовлення з YouTube грають у вашому Premium, а Windows отримав
+      розпізнавання гри й зведення музики, які досі були лише на Linux.</p>
+    <ul class="bullets">
+      <li class="reveal d1"><i>🍐</i><div><b>Pear Desktop</b><span>З YouTube Music Premium пісні з черги грають у застосунку YouTube Music у вашому обліковому записі: без реклами й перевірок на бота.</span></div></li>
+      <li class="reveal d2"><i>🎮</i><div><b>Гра на Windows</b><span>Steam, Epic, GOG, Battle.net, EA app і Ubisoft Connect: гра запустилася — категорія, назва й макет одним кліком.</span></div></li>
+      <li class="reveal d3"><i>🎧</i><div><b>Одне джерело музики</b><span>Spotify, Pear і плеєр Гомону потрапляють в OBS через одне джерело «Музика» і на Windows.</span></div></li>
+      <li class="reveal d1"><i>❔</i><div><b>Пояснення поруч</b><span>«?» біля складніших налаштувань, майстер, що знає нові можливості, і «Варто глянути» після оновлення.</span></div></li>
+    </ul>
+    <p class="reveal d2" style="margin-top:28px"><a class="btn ghost" href="wiki.html#connect-pear">Як підключити Pear — у вікі →</a></p>
+  </div>
+</section>
+
+<!-- ============================================================ recently: YouTube Live -->
+<section id="youtube">
+  <div class="wrap">
+    <div class="kicker reveal">Нещодавно</div>
     <h2 class="reveal d1">YouTube Live — <span class="grad">поряд із Twitch</span></h2>
     <p class="lead2 reveal d2" style="margin-bottom:28px">Транслюйте на обидва, і Гомін вважатиме це однією трансляцією: один
       чат, одна назва, одне оголошення в Discord, кожна платформа в підсумку.</p>
@@ -592,9 +609,9 @@
         <a class="btn ghost" data-exp="windows-portable" href="https://github.com/veekk/homin-site/releases">Windows без встановлення <small>.zip</small></a>
         <a class="btn ghost" data-exp="linux-appimage" href="https://github.com/veekk/homin-site/releases">Linux: AppImage <small>x86_64</small></a>
         <a class="btn ghost" data-exp="linux-tar" href="https://github.com/veekk/homin-site/releases">Linux: архів теки <small>.tar.gz</small></a>
-        <a class="btn ghost" data-mac="1.0.0rc24" href="https://github.com/veekk/homin-site/releases/download/v1.0.0rc24/Homin-1.0.0rc24-macos-arm64.dmg" download>macOS: тестова збірка <small>Apple Silicon · .dmg · 66 МБ</small></a>
+        <a class="btn ghost" data-mac="1.0.0rc25" href="https://github.com/veekk/homin-site/releases/download/v1.0.0rc25/Homin-1.0.0rc25-macos-arm64.dmg" download>macOS: тестова збірка <small>Apple Silicon · .dmg · 66 МБ</small></a>
       </div>
-      <p data-mac="1.0.0rc24">Збірка для Mac — тестова: її ще не пробували на справжньому Mac і її не підписано Apple, тож першого разу клацніть Гомін правою кнопкою › Відкрити. Оновлення на Mac поки не пропонуються.</p>
+      <p data-mac="1.0.0rc25">Збірка для Mac — тестова: її ще не пробували на справжньому Mac і її не підписано Apple, тож першого разу клацніть Гомін правою кнопкою › Відкрити. Оновлення на Mac поки не пропонуються.</p>
     </div>
     <p class="dl-note reveal">Гомін сам скаже, коли вийде нова версія (Налаштування › Оновлення).
       Усі версії, що нового й контрольні суми SHA-256 — на <a href="https://github.com/veekk/homin-site/releases">сторінці випусків</a>.</p>
@@ -939,7 +956,8 @@ const feats = [
   ["i-train", "Хайп-потяг і цілі", "Рівень і внески — на оверлеї."],
   ["i-count", "Лічильники", "Смерті, чашки чаю — з клавіші чи чату."],
   ["i-control", "YouTube Live", "Його чат, суперчати й назва поряд із Twitch — як одна трансляція."],
-  ["i-wand", "Під гру (Linux)", "Гра запустилася — категорія, назва й макет одним кліком."],
+  ["i-music", "YouTube Music у Pear", "Замовлення з YouTube — у вашому Premium, без реклами."],
+  ["i-wand", "Під гру (Linux, Windows)", "Гра запустилася — категорія, назва й макет одним кліком."],
 ];
 const grid = $("#grid");
 feats.forEach(([icon, h, p], i) => {
