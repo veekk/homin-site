@@ -75,7 +75,7 @@
   .intro .kicker::before { content: ""; width: 30px; height: 4px; border-radius: 4px; background: var(--ring); }
   .intro h1 { font-size: clamp(36px, 5vw, 54px); font-weight: 700; margin-bottom: 14px; }
   .intro p { color: var(--muted); font-size: 18px; max-width: 40em; margin: 0 0 22px; }
-  .quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .quick { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .quick a { display: block; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--line);
              text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
   .quick a:hover { border-color: rgba(159,244,255,.35); transform: translateY(-2px); }
@@ -104,7 +104,7 @@
 
   figure { margin: 18px 0 22px; }
   /* the screenshots are 1600x960: their room is kept before they load, so a #link lands where it should */
-  figure img { width: 100%; aspect-ratio: 5 / 3; border-radius: 12px; border: 1px solid #2c3560; box-shadow: 0 20px 50px rgba(0,0,0,.45); cursor: zoom-in; }
+  figure:not(.shot) img { width: 100%; aspect-ratio: 5 / 3; border-radius: 12px; border: 1px solid #2c3560; box-shadow: 0 20px 50px rgba(0,0,0,.45); cursor: zoom-in; }
   .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: start; margin: 18px 0 22px; }
   .gallery figure { margin: 0; }
   .gallery img { aspect-ratio: auto; height: auto; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
@@ -133,6 +133,26 @@
   .cards > div { padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--line); font-size: 15px; }
   .cards > div b { display: block; margin-bottom: 2px; }
 
+  /* ---------- the step-by-step guides: numbered steps, each with its own picture at its natural size */
+  .guide-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 4px; }
+  .guide-list a { display: block; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--line);
+                  text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
+  .guide-list a:hover { border-color: rgba(159,244,255,.35); transform: translateY(-2px); }
+  .guide-list b { display: block; font-size: 15px; }
+  .guide-list span { color: var(--muted); font-size: 13.5px; line-height: 1.4; display: block; margin-top: 2px; }
+  .topic.guide { margin-top: 34px; padding-top: 4px; border-top: 1px solid var(--line); }
+  .topic.guide h3 { font-size: 21px; font-weight: 700; margin-top: 22px; }
+  .need { display: flex; flex-wrap: wrap; gap: 8px; margin: -2px 0 12px; }
+  .need span { font-size: 13px; color: var(--muted); padding: 2px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+  .walk { counter-reset: w; list-style: none; padding-left: 0; margin: 16px 0 18px; }
+  .walk > li { counter-increment: w; position: relative; padding-left: 44px; margin-bottom: 24px; }
+  .walk > li::before { content: counter(w); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+                       background: linear-gradient(135deg, #19c7d6, #6d3fe0); color: #fff; font-size: 14px; font-weight: 700;
+                       display: grid; place-items: center; }
+  figure.shot { margin: 12px 0 10px; }
+  /* a crop keeps its own shape (from its width and height) and is never drawn larger than it is */
+  figure.shot img { width: auto; max-width: 100%; max-height: 760px; height: auto; margin: 0 auto; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+
   .empty { display: none; padding: 40px 0; color: var(--muted); }
   .empty.show { display: block; }
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 26px 0 40px; }
@@ -154,13 +174,13 @@
     aside { position: fixed; z-index: 60; top: var(--top); left: 0; bottom: 0; width: min(340px, 88vw); max-height: none; padding: 18px 16px;
             background: var(--deep); border-right: 1px solid var(--line); transform: translateX(-102%); transition: transform .3s; }
     aside.open { transform: none; box-shadow: 30px 0 60px rgba(0,0,0,.5); }
-    .quick { grid-template-columns: 1fr 1fr; }
+    .guide-list { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 640px) {
     body { font-size: 16px; }
     nav .links a:not(.keep) { display: none; }
     nav .brand small { display: none; }
-    .quick, .cards, .gallery { grid-template-columns: 1fr; }
+    .quick, .cards, .gallery, .guide-list { grid-template-columns: 1fr; }
     td:first-child { white-space: normal; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -203,11 +223,331 @@
       <p>Докладний довідник: як встановити й підключити, що робить кожна сторінка застосунку, як налаштувати оверлеї,
         нагороди, скрипти, чат-бот і пульт — і що робити, коли щось не працює. Назви кнопок — як в українському інтерфейсі.</p>
       <div class="quick">
+        <a href="#guides"><b>Крок за кроком</b><span>Сповіщення, замовлення пісень, TTS, чат-бот, Discord — від початку до кінця</span></a>
         <a href="#install"><b>Почати</b><span>Встановлення, активація й майстер налаштування</span></a>
         <a href="#connect"><b>Підключити</b><span>Twitch, OBS, Spotify, Discord, donatik.ua</span></a>
         <a href="#trouble"><b>Щось не так</b><span>Глядачі не чують, бали не повертаються…</span></a>
       </div>
     </header>
+
+<!-- ============================================================ step by step -->
+<!-- the guides' pictures: scripts/wiki_guides.py (walk-*.png), taken with the rest by make_guide.py -->
+<article id="guides">
+  <h2>Крок за кроком</h2>
+  <p>Дев’ять покрокових інструкцій для того, що стримери налаштовують найперше, у порядку, який зазвичай найзручніший: кожна —
+    від першого натискання до перевірки, що глядачі бачать і чують результат. Розділи після них пояснюють кожне налаштування докладно.</p>
+  <div class="guide-list">
+    <a href="#guide-obs"><b>OBS і сцени</b><span>Підключити OBS, створити сцени, додати оверлеї</span></a>
+    <a href="#guide-alerts"><b>Сповіщення</b><span>Фоловери, підписки, біти й рейди на стрімі</span></a>
+    <a href="#guide-songs"><b>Замовлення пісень</b><span>Глядачі ставлять музику в чергу за бали</span></a>
+    <a href="#guide-reward"><b>Власна нагорода</b><span>Зображення й звук за бали каналу</span></a>
+    <a href="#guide-tts"><b>Озвучення чату</b><span>Голос, що читати і як передати звук в OBS</span></a>
+    <a href="#guide-bot"><b>Чат-бот</b><span>Команда й повідомлення за таймером</span></a>
+    <a href="#guide-discord"><b>Discord</b><span>Оголошення про ефір, кліпи й підсумок</span></a>
+    <a href="#guide-layouts"><b>Макети</b><span>Увесь вигляд стріму одним натисканням</span></a>
+    <a href="#guide-live"><b>Вечір на стрімі</b><span>Центр керування від назви до рейду</span></a>
+  </div>
+
+  <!-- ................................................................ OBS -->
+  <div class="topic guide">
+  <h3 id="guide-obs">Підключити OBS і налаштувати сцени</h3>
+  <p class="need"><span>Близько 10 хвилин</span><span>OBS Studio 28 або новіша</span></p>
+  <p>Гомін керує OBS через власний сервер WebSocket в OBS: перемикає сцени, додає свої оверлеї як джерела «Браузер» і
+    показує попередній перегляд. Усе нижче робиться один раз.</p>
+  <ol class="walk">
+    <li><b>Увімкніть сервер WebSocket в OBS.</b> В OBS відкрийте <b>Інструменти › Налаштування сервера WebSocket</b>, увімкніть
+      сервер і натисніть <b>Показати дані для підключення</b>: потрібні порт (4455, якщо ви його не змінювали) і пароль.</li>
+    <li><b>Підключіться з Гомону.</b> Відкрийте <span class="ui">Налаштування</span> › <span class="ui">Підключення</span> ›
+      <span class="ui">OBS Studio</span>, введіть порт і пароль і натисніть <span class="ui">Підключити</span>. Крапка стане
+      зеленою, а картка покаже версію OBS і як швидко він відповідає.
+      <figure class="shot"><img src="walk-obs-connect.png" width="1480" height="500" alt="Налаштування › Підключення › OBS Studio, підключено" loading="lazy"><figcaption>Підключено: адреса, версія OBS і час відповіді</figcaption></figure>
+      Тут же: <span class="ui">Запускати OBS разом із Homin</span> відкриває OBS за вас, а <span class="ui">Закривати OBS разом із Homin</span>
+      закриває його, коли ви виходите з Гомону (але ніколи — під час трансляції чи запису).</li>
+    <li><b>Створіть сцени.</b> На сторінці <span class="ui">OBS</span> натисніть кнопку з іскорками над списком сцен
+      (<span class="ui">Налаштувати мої сцени…</span>). Позначте потрібні — «Скоро почнемо», «Ефір», «Скоро повернусь», «Скоро завершуємо» —
+      і натисніть кнопку внизу. Нічого вашого не видаляється й не пересувається; другий запуск нічого не додасть.
+      <figure class="shot"><img src="obs-setup.png" width="1600" height="960" alt="Налаштувати мої сцени" loading="lazy"><figcaption>Сцени, які створює Гомін, кожна зі своїми оверлеями</figcaption></figure>
+      У кожну сцену йде одна спільна сцена <i>Homin · Alerts &amp; sound</i> зі сповіщеннями, нагородами, хайп-потягом, TTS і музикою,
+      тож сповіщення ніколи не зіграє двічі, коли ви перемикаєте сцени. <span class="ui">Також у моїх інших сценах</span> додає її і в сцени,
+      які ви створили самі.</li>
+    <li><b>Додайте гру й камеру в OBS.</b> Гомін не додає захоплення гри, екрана чи камери: про них OBS питає у власних діалогах
+      (на Wayland — у діалогах робочого столу). Додайте їх у сцену «Ефір» в OBS, як завжди.</li>
+    <li><b>Перевірте оверлеї.</b> Відкрийте сторінку <span class="ui">Оверлеї</span>. Крапка біля кожного оверлею показує, чи він є в OBS
+      і чи правильного розміру. Біля відсутнього є кнопка <span class="ui">Додати в OBS</span>: оверлей з’явиться в поточній сцені на весь
+      розмір полотна (картка, як-от «Зараз грає», стане в лівий верхній кут — пересуньте її в OBS). Праворуч — те, що OBS малює просто зараз.
+      <figure class="shot"><img src="walk-obs-overlays.png" width="1256" height="700" alt="Сторінка «Оверлеї», вибрано оверлей чату" loading="lazy"><figcaption>Оверлей чату: налаштування посередині, його зображення з OBS праворуч і «В OBS у розмірі 1920×1080» під ним</figcaption></figure></li>
+    <li><b>Налаштуйте відліки.</b> Під списком сцен — відлік для «Скоро почнемо», «Скоро повернусь» і «Скоро завершуємо». Його шестерня
+      (<span class="ui">Налаштування відліку</span>) задає сцену, скільки хвилин, заголовок, що станеться на нулі й чи буде
+      <span class="ui">Кнопка в Центрі керування</span>.
+      <figure class="shot"><img src="obs-countdown.png" width="1600" height="960" alt="Налаштування відліку" loading="lazy"><figcaption>Відлік: сцена, хвилини, заголовок і що станеться на нулі</figcaption></figure></li>
+  </ol>
+  <div class="note"><b>Перевірте</b>
+    Перемкніть сцени на сторінці OBS і подивіться, як OBS іде слідом. Потім увімкніть <span class="ui">Демо</span> під списком оверлеїв: усі оверлеї
+    в OBS ненадовго заповняться зразками, а після демо все повернеться, як було.</div>
+  </div>
+
+  <!-- ................................................................ alerts -->
+  <div class="topic guide">
+  <h3 id="guide-alerts">Сповіщення про фоловерів, підписки, біти й рейди</h3>
+  <p class="need"><span>Близько 10 хвилин</span><span>OBS підключено</span></p>
+  <p>Сповіщення — це картка на стрімі з текстом, звуком і зображенням. Сторінка <b>Події</b> визначає, що кожна подія показує й
+    каже, а сторінка <b>Оверлеї</b> — як виглядають картки.</p>
+  <ol class="walk">
+    <li><b>Додайте оверлей сповіщень в OBS.</b> <span class="ui">Оверлеї</span> › <span class="ui">Сповіщення</span>. Якщо напис «В OBS»
+      не зелений, натисніть <span class="ui">Додати в OBS</span> («Налаштувати мої сцени» вже зробили це за вас). Далі виберіть вигляд:
+      положення, анімацію, тло, розмір, шрифт і кольори. <span class="ui">Тестове сповіщення</span> під попереднім переглядом одразу показує одне.
+      <figure class="shot"><img src="walk-alerts-look.png" width="1256" height="630" alt="Оверлеї › Сповіщення" loading="lazy"><figcaption>Вигляд сповіщень і зображення тестового сповіщення з OBS</figcaption></figure></li>
+    <li><b>Задайте спільне для всіх сповіщень.</b> Відкрийте <span class="ui">Події</span> › <span class="ui">Загальні</span>: перемикач усіх
+      сповіщень, скільки секунд картка тримається, гучність, найменше бітів і найменший рейд, вартий сповіщення.
+      <figure class="shot"><img src="walk-alerts-general.png" width="862" height="534" alt="Події › Загальні" loading="lazy"><figcaption>Загальні: головний перемикач, пресет, час на екрані, гучність і мінімуми</figcaption></figure>
+      <b>Пресет</b> зберігає все це разом із виглядом і кожною подією. Створіть пресет для кожної гри й назвіть у ньому категорії стріму —
+      він сам увімкнеться, коли ви зміните категорію.</li>
+    <li><b>Налаштуйте кожну подію.</b> Виберіть у списку <b>Фоловер</b>. У <span class="ui">Сповіщення на стрімі</span>: текст
+      (<code>{user}</code> — це глядач), звук і зображення чи відео з кнопок-тек. ▶ біля звуку грає його лише вам;
+      ▶ у заголовку картки показує тестове сповіщення на стрімі.
+      <figure class="shot"><img src="walk-alerts-follow.png" width="862" height="540" alt="Події › Фоловер" loading="lazy"><figcaption>Фоловер: текст, звук і зображення, а під ними — що про це скаже TTS</figcaption></figure>
+      <span class="ui">Читати вголос</span> під ним змушує TTS озвучити й саму подію — раніше за повідомлення чату, що чекають. Зробіть так само
+      для нової підписки, продовження, подарованих підписок, бітів і рейду; значки в списку показують, що робить кожна подія.</li>
+    <li><b>Зробіть великі моменти більшими.</b> Біти, подаровані й продовжені підписки, рейди, Power-ups і хайп-потяг мають
+      <span class="ui">Більші сповіщення</span>: натисніть <b>+ Додати</b>, задайте, від скількох (бітів, місяців, глядачів…), і дайте свій
+      текст, звук чи зображення. Показується найбільше досягнуте; чого воно не задає, те береться зі звичайного сповіщення.
+      <figure class="shot"><img src="walk-alerts-cheer.png" width="862" height="540" alt="Події › Біти" loading="lazy"><figcaption>Біти: звичайне сповіщення, а під ним — більші сповіщення від 100 бітів</figcaption></figure></li>
+    <li><b>Привітайте рейдерів.</b> У <b>Рейді</b> <span class="ui">Привітати рейд</span> вітає їх у чаті, дає рейдеру шаутаут Twitch
+      і може на якийсь час перемкнути сцену чи показати джерело в OBS — від певної кількості глядачів.
+      <span class="ui">Спробувати зараз</span> перевіряє це з вашим власним каналом у ролі рейдера.
+      <figure class="shot"><img src="walk-tts-events.png" width="862" height="700" alt="Події › Рейд" loading="lazy"><figcaption>Рейд: сповіщення, що скаже TTS, і привітання</figcaption></figure></li>
+  </ol>
+  <div class="note"><b>Перевірте</b>
+    Кнопка ⚡ у картці «Активність» у Центрі керування пропускає тестову подію крізь усе — стрічку, TTS і сповіщення на стрімі — без
+    справжнього глядача. <span class="ui">Останні сповіщення</span> праворуч на сторінці «Події» покажуть будь-яке з них ще раз.</div>
+  </div>
+
+  <!-- ................................................................ songs -->
+  <div class="topic guide">
+  <h3 id="guide-songs">Замовлення пісень за бали каналу</h3>
+  <p class="need"><span>Близько 10 хвилин</span><span>Компаньйон чи партнер Twitch</span><span>OBS підключено</span></p>
+  <p>Глядач бере нагороду й пише посилання на YouTube чи Spotify або просто назву пісні. Гомін перевіряє її за вашими правилами, ставить
+    у чергу, відповідає в чаті й повертає бали, якщо пісня не підходить.</p>
+  <ol class="walk">
+    <li><b>Додайте нагороду.</b> На сторінці <span class="ui">Нагороди</span> натисніть <span class="ui">Створити…</span>. На вкладці
+      <span class="ui">Готові</span> біля <span class="ui">Замовлення пісні</span> натисніть <span class="ui">Додати</span>.
+      <span class="ui">Пріоритетне замовлення пісні</span> (стає першим) і <span class="ui">Пропустити пісню</span> — одразу під ним.
+      <figure class="shot"><img src="walk-songs-presets.png" width="656" height="896" alt="Нова нагорода чи автоматизація › Готові" loading="lazy"><figcaption>Готові правила: спершу музичні</figcaption></figure></li>
+    <li><b>Задайте ціну й увімкніть.</b> Нове правило відкривається праворуч, вимкненим. Задайте <span class="ui">Вартість</span>, перевірте
+      опис, який бачать глядачі, і ввімкніть перемикач біля назви: Гомін створить нагороду на Twitch, а рядок під назвою скаже
+      <i>На Twitch: глядачі можуть її активувати</i>. Зміни зберігаються самі.
+      <figure class="shot"><img src="walk-songs-rule.png" width="1166" height="560" alt="Правило «Замовлення пісні»" loading="lazy"><figcaption>Правило: на Twitch, вартість і колір та одна дія — «Замовлення пісні»</figcaption></figure></li>
+    <li><b>Задайте свої правила.</b> Відкрийте <span class="ui">Плеєр</span> › <span class="ui">Замовлення пісень</span>. Виберіть, звідки
+      можна брати пісні (YouTube, ваша тека з музикою, Spotify) і де шукати просту назву. <span class="ui">Замовлення без посилання</span> ›
+      <span class="ui">Лише посилання</span> вимагає від глядачів посилань. У <b>Обмеженнях</b>: найдовша пісня, скільки пісень одного
+      глядача може чекати, розмір черги, пауза між замовленнями одного глядача, повтори й пісні з відвертими словами.
+      <figure class="shot"><img src="walk-songs-rules.png" width="880" height="760" alt="Плеєр › Замовлення пісень" loading="lazy"><figcaption>Звідки беруться пісні й обмеження</figcaption></figure></li>
+    <li><b>Сформулюйте відповіді.</b> Сусідня вкладка <span class="ui">Відповіді в чаті</span> містить, що Гомін пише, коли пісню поставлено
+      в чергу, коли вона грає одразу, коли її відхилено (<code>{reason}</code> каже чому, <code>{refund}</code> — що бали повернуто) і коли
+      замовлена пісня починає грати пізніше. У кожної свій перемикач; вимкнена відповідь мовчить, а замовлення все одно працює.
+      <figure class="shot"><img src="walk-songs-replies.png" width="880" height="300" alt="Плеєр › Замовлення пісень › Відповіді в чаті" loading="lazy"><figcaption>Чотири відповіді, кожна зі своїм перемикачем</figcaption></figure></li>
+    <li><b>Передайте музику в трансляцію.</b> Глядачі чують плеєр, лише якщо OBS його захоплює. <span class="ui">Налаштування плеєра</span> ›
+      <span class="ui">Музика в трансляції</span>: на Linux <span class="ui">Зводити музику в один звуковий пристрій</span> створює один пристрій
+      <i>Homin Music</i> для плеєра й програм, які ви позначите (Spotify, Pear Desktop…), з кнопкою <span class="ui">Додати в OBS</span>.
+      Деінде скористайтеся <span class="ui">Оверлеї</span> › <span class="ui">Музика</span> — джерелом «Браузер», що грає пісні.
+      <figure class="shot"><img src="walk-songs-stream.png" width="880" height="600" alt="Налаштування плеєра › Музика в трансляції" loading="lazy"><figcaption>Зведення музики: які програми йдуть у трансляцію і скільки з цього чуєте ви</figcaption></figure></li>
+    <li><b>Покажіть, що грає.</b> <span class="ui">Оверлеї</span> › <span class="ui">Зараз грає</span> — картка з обкладинкою, назвою, тим,
+      хто замовив, і що далі. Виберіть стиль і кольори й натисніть <span class="ui">Додати в OBS</span>; картка стане в лівий верхній кут,
+      тож перетягніть її в OBS, куди треба.
+      <figure class="shot"><img src="walk-songs-overlay.png" width="1256" height="640" alt="Оверлеї › Зараз грає" loading="lazy"><figcaption>Картка «Зараз грає» з попереднім переглядом</figcaption></figure></li>
+    <li><b>Стежте за чергою.</b> <span class="ui">Плеєр</span> › <span class="ui">Зараз грає</span> показує пісню, її джерело й хто її замовив,
+      а поруч — чергу: перетягуйте, щоб змінити порядок, зберігайте в плейлист чи прибирайте. Плейлист, позначений як <b>резервний</b>, грає,
+      коли замовлень немає.
+      <figure class="shot"><img src="walk-songs-queue.png" width="1256" height="720" alt="Плеєр › Зараз грає" loading="lazy"><figcaption>Зараз грає, а в черзі чекають чотири замовлення (у кожного — хто замовив)</figcaption></figure></li>
+  </ol>
+  <div class="note"><b>Перевірте</b>
+    У правилі введіть назву пісні в поле внизу й натисніть <span class="ui">Перевірити нагороду</span>: вона спрацює як справжня, без балів,
+    і скаже, що сталося. Модератори мають ще <code>!sr</code> і <code>!skip</code> на сторінці «Чат-бот» (спершу вимкнені).</div>
+  </div>
+
+  <!-- ................................................................ reward -->
+  <div class="topic guide">
+  <h3 id="guide-reward">Власна нагорода: зображення й звук</h3>
+  <p class="need"><span>Близько 5 хвилин</span><span>Компаньйон чи партнер Twitch</span><span>OBS підключено</span></p>
+  <p>Так само створюється будь-яка нагорода: тут «Попий води!» показує склянку води з дзвоником і нагадує чату попити.</p>
+  <ol class="walk">
+    <li><b>Почніть нагороду.</b> <span class="ui">Нагороди</span> › <span class="ui">Створити…</span> › <span class="ui">Нагорода</span>.
+      Введіть назву, яку побачать глядачі, ціну й виберіть, що відбувається спершу, — скажімо, <span class="ui">Показати зображення</span>.
+      Натисніть <span class="ui">Створити</span>.
+      <figure class="shot"><img src="walk-reward-new.png" width="656" height="620" alt="Нова нагорода чи автоматизація › Нагорода" loading="lazy"><figcaption>Нагорода з нуля: назва, вартість і перша дія</figcaption></figure></li>
+    <li><b>Виберіть зображення.</b> Медіатека відкриється сама. Виберіть вбудоване зображення або перетягніть свої файли у вікно
+      (чи <span class="ui">Імпорт</span>): вони лишаться в медіатеці для всіх правил.
+      <figure class="shot"><img src="walk-reward-media.png" width="736" height="576" alt="Вибрати зображення" loading="lazy"><figcaption>Медіатека: ваші файли згори, вбудовані — під ними</figcaption></figure></li>
+    <li><b>Налаштуйте дію.</b> Кожна дія розгортається у свої налаштування: де з’явиться зображення (або <span class="ui">Власне</span>,
+      щоб перетягнути його на маленькому екрані), якого розміру, на скільки, згасання і звук, що грає разом із ним. ▶ у рядку дії
+      пробує лише цю дію на стрімі.
+      <figure class="shot"><img src="walk-reward-actions.png" width="1170" height="430" alt="Розгорнута дія «Показати зображення»" loading="lazy"><figcaption>Показати зображення: картинка, її місце й розмір, тривалість і звук</figcaption></figure></li>
+    <li><b>Додайте ще дії.</b> <span class="ui">Додати дію</span> відкриває пошук: введіть «чат», «звук» чи «OBS». Дії виконуються одна за одною,
+      згори вниз; перетягуйте їх за крапки, щоб змінити порядок. Тут за зображенням іде <span class="ui">Повідомлення в чат</span>, де
+      <code>{user}</code> — глядач, що взяв нагороду.
+      <figure class="shot"><img src="walk-reward-add.png" width="576" height="576" alt="Додати дію" loading="lazy"><figcaption>Усі дії, згруповані, з пошуком</figcaption></figure></li>
+    <li><b>Задайте обмеження.</b> Під діями — <span class="ui">Обмеження</span>: пауза для всіх і для кожного глядача, скільки разів за стрім
+      і на глядача, і що робити, якщо нагороду взяли, поки попередня ще на екрані.
+      <figure class="shot"><img src="walk-reward-limits.png" width="1170" height="500" alt="Дії та обмеження" loading="lazy"><figcaption>Дві дії по черзі, а під ними — обмеження</figcaption></figure></li>
+    <li><b>Переконайтеся, що оверлей нагород є в OBS</b> («Налаштувати мої сцени» його додає). Якщо ні, рядок під назвою правила про це скаже
+      і дасть кнопку, що його додасть. <span class="ui">Оверлеї</span> › <span class="ui">Нагороди</span> задає, скільки всього може грати разом.
+      <figure class="shot"><img src="walk-reward-overlay.png" width="1256" height="560" alt="Оверлеї › Нагороди" loading="lazy"><figcaption>Оверлей нагород: його обмеження й зображення з OBS</figcaption></figure></li>
+    <li><b>Увімкніть.</b> Перемикач біля назви ставить нагороду на ваш канал. Доти її ніхто не бачить, тож перевіряйте, скільки хочете.</li>
+  </ol>
+  <div class="note"><b>Перевірте</b>
+    <span class="ui">Перевірити нагороду</span> внизу правила запускає її без балів і показує результат під собою.
+    Варто спершу глянути готові правила («Конфеті», «Зорепад», лічильник смертей, «Камеру вимкнено»…): ▶ біля кожного програє його, не додаючи.</div>
+  </div>
+
+  <!-- ................................................................ TTS -->
+  <div class="topic guide">
+  <h3 id="guide-tts">Озвучення чату (TTS)</h3>
+  <p class="need"><span>Близько 10 хвилин і завантаження</span><span>OBS підключено</span></p>
+  <p>TTS читає чат, нагороду TTS і події голосом, який ви виберете, — за бажання українською та англійською одним голосом.</p>
+  <ol class="walk">
+    <li><b>Виберіть рушій.</b> На сторінці <span class="ui">TTS</span> натисніть шестерню біля списку <span class="ui">Рушій</span>.
+      Кожен рушій каже, у чому він добрий, що варто знати і скільки місця на диску та пам’яті він займає.
+      <span class="ui">Встановити</span> — одне натискання; новий рушій сам стає поточним.
+      <figure class="shot"><img src="walk-tts-engines.png" width="656" height="916" alt="Рушії озвучення" loading="lazy"><figcaption>Спершу рушії на цьому ПК, далі ті, що можна встановити</figcaption></figure>
+      Для української й англійської одним голосом беріть <b>Supertonic 3</b>; для найприроднішої української — <b>StyleTTS2</b> (кілька ГБ);
+      для чогось маленького — <b>Piper</b>.</li>
+    <li><b>Виберіть голос і спробуйте.</b> Задайте <span class="ui">Мова</span>, <span class="ui">Голос</span>, швидкість і гучність ліворуч.
+      Введіть щось у поле під <b>Відтворенням</b> і натисніть <span class="ui">Перевірити</span>.
+      <figure class="shot"><img src="walk-tts-page.png" width="1536" height="826" alt="Сторінка TTS" loading="lazy"><figcaption>Ліворуч — рушій і голос, посередині — відтворення, черга й «В OBS», праворуч — що читати</figcaption></figure></li>
+    <li><b>Дайте OBS це почути.</b> Під <b>Відтворенням</b> рядок <span class="ui">В OBS</span> каже, чи OBS чує мовлення. Якщо ні,
+      <span class="ui">Додати в OBS</span> додає в поточну сцену захоплення звуку <i>Homin TTS</i>. Якщо OBS на іншому ПК, скористайтеся
+      <span class="ui">Оверлей TTS</span> (джерело «Браузер»).</li>
+    <li><b>Вирішіть, що читати.</b> Вкладка <span class="ui">Фільтри</span> праворуч: увесь чат, чат без нагород чи лише нагорода TTS;
+      відповіді й імена; і що пропускати — команди, посилання, емоції, GIF, задовгі повідомлення.</li>
+    <li><b>Пропускайте людей і слова.</b> <span class="ui">Глядачі та слова</span>: кого ніколи не читати (боти вже в списку) і слова, через
+      які повідомлення пропускається. <span class="ui">Псевдоніми</span> кажуть, як читати слово чи нікнейм.
+      <figure class="shot"><img src="walk-tts-lists.png" width="436" height="600" alt="TTS › Глядачі та слова" loading="lazy"><figcaption>Ігноровані глядачі, по одному в рядку, та ігноровані слова</figcaption></figure>
+      Власне ім’я, голос чи ефект одного глядача: правий клік на його повідомленні в чаті › <span class="ui">TTS для цього глядача…</span></li>
+    <li><b>Дайте глядачам погратися з ефектами</b> (необов’язково). Вкладка <span class="ui">Ефекти</span>: <code>(демон) слова</code> в
+      повідомленні звучать із цим ефектом, з правилами, хто й як часто може. <span class="ui">Звукові теги</span> грають короткий звук між словами.
+      <figure class="shot"><img src="walk-tts-effects.png" width="436" height="836" alt="TTS › Ефекти" loading="lazy"><figcaption>Теги ефектів, звукові теги та їхні правила</figcaption></figure></li>
+    <li><b>Читайте й події.</b> Кожна подія на сторінці <span class="ui">Події</span> має картку <span class="ui">Читати вголос</span> зі своїм
+      текстом (дивіться рейд у <a href="#guide-alerts">Сповіщеннях</a>). Готова нагорода <span class="ui">Повідомлення TTS</span> читає
+      повідомлення глядача за бали.</li>
+  </ol>
+  <div class="note"><b>Перевірте</b>
+    Натисніть <span class="ui">Перевірити</span> і подивіться, як ворушиться індикатор <i>Homin TTS</i> у мікшері OBS.
+    <span class="ui">Призупинити TTS</span> у верхній панелі зупиняє читання будь-якої миті; повідомлення, яке видалив модератор, не читається ніколи.</div>
+  </div>
+
+  <!-- ................................................................ bot -->
+  <div class="topic guide">
+  <h3 id="guide-bot">Чат-бот: команда й повідомлення за таймером</h3>
+  <p class="need"><span>Близько 5 хвилин</span><span>Twitch підключено</span></p>
+  <p>Бот відповідає з вашого власного облікового запису. Нічого не публікується, доки ви його не ввімкнете.</p>
+  <ol class="walk">
+    <li><b>Увімкніть бота.</b> На сторінці <span class="ui">Чат-бот</span> увімкніть перемикач у заголовку картки <b>Команди</b>.
+      Нижче — приклади команд, кожна зі своїм перемикачем і тим, скільки разів її вже вводили.
+      <figure class="shot"><img src="walk-bot-page.png" width="1536" height="826" alt="Сторінка «Чат-бот»" loading="lazy"><figcaption>Команди ліворуч; таймери та «Ще в чаті» праворуч</figcaption></figure></li>
+    <li><b>Створіть команду.</b> Натисніть <span class="ui">Нова команда</span>. Введіть назву без <code>!</code>, за бажання інші назви, і
+      відповідь. Натискання на змінну вставляє її у відповідь: <code>{user}</code> — хто спитав, <code>{uptime}</code> — скільки триває ефір,
+      <code>{song}</code> — що грає. Рядок під змінними показує, якою буде відповідь.
+      <figure class="shot"><img src="walk-bot-command.png" width="616" height="639" alt="Нова команда" loading="lazy"><figcaption><code>!діскорд</code> із двома іншими назвами й паузою 30 секунд</figcaption></figure></li>
+    <li><b>Вирішіть, хто й як часто.</b> <span class="ui">Хто може користуватися</span> (усі, фоловери й вище, підписники, VIP, модератори,
+      лише ви) і пауза для всіх і для кожного глядача; модератори ніколи не чекають. <span class="ui">Як публікувати</span> може зробити
+      відповідь виділеним оголошенням Twitch. <span class="ui">Також</span> дає команді більше: шаутаут, дії нагороди, лічильник, музику.
+      Натисніть <span class="ui">Зберегти</span>.</li>
+    <li><b>Додайте повідомлення за таймером.</b> У <b>Таймерах</b> натисніть <b>+</b>. Напишіть текст, раз на скільки хвилин і після скількох
+      повідомлень у чаті, щоб не засмічувати порожній чат. Таймери працюють лише під час ефіру.
+      <figure class="shot"><img src="walk-bot-timer.png" width="576" height="514" alt="Редагувати повідомлення за таймером" loading="lazy"><figcaption>Кожні 30 хвилин і лише після 5 повідомлень у чаті</figcaption></figure></li>
+    <li><b>Решта — по одному перемикачу</b> у <b>Ще в чаті</b>: попередження чату про рекламу, привітання тих, хто пише вперше,
+      привітання рейду, розіграш і цитати.</li>
+  </ol>
+  <div class="note"><b>Перевірте</b>
+    Введіть <code>!діскорд</code> у своєму чаті. Команда на паузі мовчить; бот ніколи не відповідає сам собі, і TTS його не читає.</div>
+  </div>
+
+  <!-- ................................................................ discord -->
+  <div class="topic guide">
+  <h3 id="guide-discord">Discord: оголошення про ефір, кліпи й підсумок</h3>
+  <p class="need"><span>Близько 5 хвилин</span><span>Дозвіл «Керувати вебхуками» на сервері</span></p>
+  <p>Гомін публікує через вебхуки: жодного бота й нічого не треба створювати на порталі розробників Discord.</p>
+  <ol class="walk">
+    <li><b>Виберіть канали.</b> На сторінці <span class="ui">Discord</span> відкрийте <span class="ui">Канали</span> і натисніть
+      <span class="ui">Обрати в Discord</span> біля першого рядка. У браузері виберіть сервер і канал, натисніть <b>Авторизувати</b> і закрийте
+      вкладку, коли вона скаже <b>Discord connected</b>. Для кліпів чи підсумків введіть назву, натисніть <span class="ui">Додати канал</span>
+      і виберіть канал так само.
+      <figure class="shot"><img src="walk-discord-channels.png" width="862" height="428" alt="Discord › Канали" loading="lazy"><figcaption>Три канали, кожен зі своїм вебхуком; під ними — від чийого імені публікувати</figcaption></figure></li>
+    <li><b>Напишіть оголошення про ефір.</b> <span class="ui">Оголошення про ефір</span>: канал, текст
+      (<code>{title}</code>, <code>{category}</code>, <code>{url}</code>), кого згадати, і картка з назвою, категорією та зображенням.
+      Попередній перегляд нижче показує його так, як покаже Discord. Оголошення оновлюється, коли змінюються назва чи категорія,
+      і позначається завершеним після стріму.
+      <figure class="shot"><img src="walk-discord-announce.png" width="1242" height="800" alt="Discord › Оголошення про ефір" loading="lazy"><figcaption>Оголошення, його попередній перегляд і останні публікації праворуч</figcaption></figure></li>
+    <li><b>Публікуйте кліпи.</b> <span class="ui">Кліпи</span>: виберіть канал, і кожен кліп, створений у вікні «Кліпи», піде туди.
+      <figure class="shot"><img src="walk-discord-clips.png" width="862" height="246" alt="Discord › Кліпи" loading="lazy"><figcaption>Кліпи йдуть у свій канал</figcaption></figure></li>
+    <li><b>Публікуйте підсумок.</b> <span class="ui">Підсумок трансляції</span>: стрім у цифрах — тривалість, глядачі, нові фоловери,
+      підписки, чат — за кілька хвилин після завершення, на випадок, якщо стрім повернеться.
+      <figure class="shot"><img src="walk-discord-summary.png" width="862" height="201" alt="Discord › Підсумок трансляції" loading="lazy"><figcaption>Підсумок іде в канал «Підсумки»</figcaption></figure></li>
+  </ol>
+  <div class="note"><b>Перевірте</b>
+    <span class="ui">Надіслати тестове оголошення</span> на панелі оголошення публікує його без згадок. <span class="ui">Останні публікації</span>
+    праворуч перелічують усе, що пішло, а що не пішло — з причиною від Discord.</div>
+  </div>
+
+  <!-- ................................................................ layouts -->
+  <div class="topic guide">
+  <h3 id="guide-layouts">Макети: увесь вигляд одним натисканням</h3>
+  <p class="need"><span>Близько 5 хвилин</span><span>OBS підключено</span></p>
+  <p>Макет запам’ятовує, як просто зараз виглядають кілька джерел OBS і оверлеї Гомону, і повертає все це одним натисканням: рамку
+    вебкамери й обкладинку чату для кожної гри, спеціалізації чи настрою.</p>
+  <ol class="walk">
+    <li><b>Влаштуйте стрім</b> в OBS так, як хочете: камера на своєму місці, рамки й обкладинки показані чи сховані.</li>
+    <li><b>Збережіть.</b> На сторінці <span class="ui">OBS</span> відкрийте вкладку <span class="ui">Макети</span> поруч зі
+      <span class="ui">Сценами</span> і натисніть <span class="ui">Новий макет</span>. Дайте назву, виберіть значок і позначте, що він зберігає:
+      для кожного джерела <span class="ui">Видимість</span>, <span class="ui">Місце</span> чи <span class="ui">Зображення</span>; чи перемикати
+      на цю сцену; вигляд картки «Зараз грає» й оверлею чату; пресет сповіщень чи стилю; ефект TTS.
+      <figure class="shot"><img src="walk-layouts-save.png" width="496" height="709" alt="Зберегти поточне як макет" loading="lazy"><figcaption>Макет зберігає лише позначене — таким, як воно зараз</figcaption></figure>
+      Макет не чіпає нічого, чого не зберігає, тож макет гри ніколи не змінить вашу сцену «Скоро повернусь».</li>
+    <li><b>Застосуйте.</b> Натисніть його в списку. Застосований макет світиться, доки все, що він зберігає, лишається таким, як він поставив.
+      <figure class="shot"><img src="walk-layouts-panel.png" width="1536" height="826" alt="Сторінка OBS із вкладкою «Макети»" loading="lazy"><figcaption>Вкладка «Макети» поруч із попереднім переглядом, з новим макетом</figcaption></figure></li>
+    <li><b>Майте його під рукою звідусіль:</b> <span class="ui">Кнопка в Центрі керування</span> (спершу позначена), гарячі клавіші
+      <span class="ui">Макет 1–4</span>, пульт на телефоні й Stream Deck. Перш ніж щось змінити, Гомін перевіряє, що кожне джерело й
+      зображення досі на місці; якщо OBS відмовить на півдорозі, усе повернеться назад.</li>
+  </ol>
+  <div class="note"><b>Порада</b>
+    Макети, що перемикають на ту саму сцену, вважаються макетами однієї гри: Центр керування показує лише гру, що йде зараз, а її останній
+    макет пропонується, коли гра запускається. <span class="ui">Згасання</span> внизу вкладки робить зміну плавною.</div>
+  </div>
+
+  <!-- ................................................................ live -->
+  <div class="topic guide">
+  <h3 id="guide-live">Вечір на стрімі з Центру керування</h3>
+  <p class="need"><span>Увесь стрім</span></p>
+  <p><span class="ui">Центр керування</span> — сторінка, яку варто тримати відкритою під час ефіру: чат ліворуч, зображення OBS посередині,
+    керування під ним і все, що відбувається, праворуч.</p>
+  <figure class="shot"><img src="walk-live-control.png" width="1536" height="826" alt="Центр керування під час стріму" loading="lazy"><figcaption>Чат, попередній перегляд, «Керування трансляцією» й Twitch, «У трансляції» й «Активність»</figcaption></figure>
+  <ol class="walk">
+    <li><b>Назва й категорія.</b> Натисніть рядок назви на картці Twitch: <span class="ui">Інформація про трансляцію</span> має назву,
+      категорію й теги, які зберігає <span class="ui">Оновити</span>. Кнопка з текою зберігає їх як профілі, щоб наступного разу
+      поставити одним натисканням.
+      <figure class="shot"><img src="walk-live-info.png" width="576" height="263" alt="Інформація про трансляцію" loading="lazy"><figcaption>Назва, категорія й теги</figcaption></figure></li>
+    <li><b>Виходьте в ефір.</b> <span class="ui">Почати трансляцію</span> спершу шукає, що може бути не так, — вимкнений мікрофон, схована
+      камера, оверлей, що не завантажився, TTS на паузі, немає категорії — і каже, що саме, з кнопкою <span class="ui">Все одно почати</span>.
+      Починайте зі сцени «Скоро почнемо» з кнопкою її відліку в картці <b>У трансляції</b>.</li>
+    <li><b>Спілкуйтеся з чатом.</b> Натисніть на ім’я, щоб відкрити картку глядача: відколи фоловить, його підписка, останні рядки, нагороди
+      й замовлені пісні, а під рукою — шаутаут, тайм-аут і бан. Правий клік на повідомленні — відповісти, закріпити, віддати TTS чи модерувати.
+      <figure class="shot"><img src="walk-live-viewer.png" width="476" height="451" alt="Картка глядача" loading="lazy"><figcaption>Картка глядача: значки, що він тут робив, і кнопки</figcaption></figure></li>
+    <li><b>Зберігайте моменти.</b> <span class="ui">Створити кліп</span> лише зберігає момент; на Twitch поки нічого не з’являється. Пізніше у
+      вікні <span class="ui">Кліпи</span> (кнопка поруч) задайте, де кожен кліп починається, яка його довжина й назва, перегляньте й натисніть
+      <span class="ui">Створити кліп</span>.
+      <figure class="shot"><img src="walk-live-clips.png" width="976" height="336" alt="Вікно «Кліпи»" loading="lazy"><figcaption>Збережений момент: початок, довжина й назва, чекає на створення</figcaption></figure></li>
+    <li><b>Рейд.</b> Лупа біля поля рейду на картці Twitch відкриває <span class="ui">Знайти канал для рейду</span>: хто зараз в ефірі у вашій
+      категорії й мовах, спершу найбільші. Натисніть картку, щоб ближче глянути на стрім і чат, або одразу <span class="ui">Рейд</span>.
+      <figure class="shot"><img src="walk-live-raid.png" width="1556" height="916" alt="Знайти канал для рейду" loading="lazy"><figcaption>Канали в ефірі у вашій категорії, у кожного кнопка «Рейд»</figcaption></figure></li>
+    <li><b>Підбийте підсумки.</b> Натискання на <span class="ui">НАЖИВО</span> згори меню відкриває <span class="ui">Підсумок трансляції</span>:
+      стрім у цифрах, щоб скопіювати текстом, розділами для опису на YouTube чи опублікувати в Discord (він може публікуватися сам після кожного стріму).
+      <figure class="shot"><img src="walk-live-summary.png" width="576" height="542" alt="Підсумок трансляції" loading="lazy"><figcaption>Вечір у цифрах</figcaption></figure></li>
+  </ol>
+  <div class="note"><b>Порада</b>
+    Ctrl+K знаходить будь-яку сторінку, налаштування чи дію за назвою. Перетягніть картку за заголовок, щоб переставити Центр керування;
+    кнопка біля назви сторінки ховає картки, якими ви не користуєтеся.</div>
+  </div>
+</article>
 
 <!-- ============================================================ install -->
 <article id="install">

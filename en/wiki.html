@@ -75,7 +75,7 @@
   .intro .kicker::before { content: ""; width: 30px; height: 4px; border-radius: 4px; background: var(--ring); }
   .intro h1 { font-size: clamp(36px, 5vw, 54px); font-weight: 700; margin-bottom: 14px; }
   .intro p { color: var(--muted); font-size: 18px; max-width: 40em; margin: 0 0 22px; }
-  .quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .quick { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .quick a { display: block; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--line);
              text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
   .quick a:hover { border-color: rgba(159,244,255,.35); transform: translateY(-2px); }
@@ -104,7 +104,7 @@
 
   figure { margin: 18px 0 22px; }
   /* the screenshots are 1600x960: their room is kept before they load, so a #link lands where it should */
-  figure img { width: 100%; aspect-ratio: 5 / 3; border-radius: 12px; border: 1px solid #2c3560; box-shadow: 0 20px 50px rgba(0,0,0,.45); cursor: zoom-in; }
+  figure:not(.shot) img { width: 100%; aspect-ratio: 5 / 3; border-radius: 12px; border: 1px solid #2c3560; box-shadow: 0 20px 50px rgba(0,0,0,.45); cursor: zoom-in; }
   .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: start; margin: 18px 0 22px; }
   .gallery figure { margin: 0; }
   .gallery img { aspect-ratio: auto; height: auto; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
@@ -133,6 +133,26 @@
   .cards > div { padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--line); font-size: 15px; }
   .cards > div b { display: block; margin-bottom: 2px; }
 
+  /* ---------- the step-by-step guides: numbered steps, each with its own picture at its natural size */
+  .guide-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 4px; }
+  .guide-list a { display: block; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--line);
+                  text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
+  .guide-list a:hover { border-color: rgba(159,244,255,.35); transform: translateY(-2px); }
+  .guide-list b { display: block; font-size: 15px; }
+  .guide-list span { color: var(--muted); font-size: 13.5px; line-height: 1.4; display: block; margin-top: 2px; }
+  .topic.guide { margin-top: 34px; padding-top: 4px; border-top: 1px solid var(--line); }
+  .topic.guide h3 { font-size: 21px; font-weight: 700; margin-top: 22px; }
+  .need { display: flex; flex-wrap: wrap; gap: 8px; margin: -2px 0 12px; }
+  .need span { font-size: 13px; color: var(--muted); padding: 2px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+  .walk { counter-reset: w; list-style: none; padding-left: 0; margin: 16px 0 18px; }
+  .walk > li { counter-increment: w; position: relative; padding-left: 44px; margin-bottom: 24px; }
+  .walk > li::before { content: counter(w); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+                       background: linear-gradient(135deg, #19c7d6, #6d3fe0); color: #fff; font-size: 14px; font-weight: 700;
+                       display: grid; place-items: center; }
+  figure.shot { margin: 12px 0 10px; }
+  /* a crop keeps its own shape (from its width and height) and is never drawn larger than it is */
+  figure.shot img { width: auto; max-width: 100%; max-height: 760px; height: auto; margin: 0 auto; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+
   .empty { display: none; padding: 40px 0; color: var(--muted); }
   .empty.show { display: block; }
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 26px 0 40px; }
@@ -154,13 +174,13 @@
     aside { position: fixed; z-index: 60; top: var(--top); left: 0; bottom: 0; width: min(340px, 88vw); max-height: none; padding: 18px 16px;
             background: var(--deep); border-right: 1px solid var(--line); transform: translateX(-102%); transition: transform .3s; }
     aside.open { transform: none; box-shadow: 30px 0 60px rgba(0,0,0,.5); }
-    .quick { grid-template-columns: 1fr 1fr; }
+    .guide-list { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 640px) {
     body { font-size: 16px; }
     nav .links a:not(.keep) { display: none; }
     nav .brand small { display: none; }
-    .quick, .cards, .gallery { grid-template-columns: 1fr; }
+    .quick, .cards, .gallery, .guide-list { grid-template-columns: 1fr; }
     td:first-child { white-space: normal; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -203,11 +223,327 @@
       <p>The detailed reference: how to install and connect it, what each page of the app does, how to set up overlays,
         redeems, scripts, the chat bot and the remote — and what to do when something doesn't work. Button names are as in the English interface.</p>
       <div class="quick">
+        <a href="#guides"><b>Step by step</b><span>Alerts, song requests, TTS, the chat bot, Discord — set up from start to finish</span></a>
         <a href="#install"><b>Get started</b><span>Installing, activation and the setup wizard</span></a>
         <a href="#connect"><b>Connect</b><span>Twitch, OBS, Spotify, Discord, donatik.ua</span></a>
         <a href="#trouble"><b>Something's wrong</b><span>Viewers can't hear it, points aren't refunded…</span></a>
       </div>
     </header>
+
+<!-- ============================================================ step by step -->
+<!-- the guides' pictures: scripts/wiki_guides.py (walk-*.png), taken with the rest by make_guide.py -->
+<article id="guides">
+  <h2>Step by step</h2>
+  <p>Nine walkthroughs for the things most streamers set up first, in the order that usually works best: each one from the
+    first click to checking that viewers see and hear it. The reference chapters after them explain every setting in detail.</p>
+  <div class="guide-list">
+    <a href="#guide-obs"><b>OBS and your scenes</b><span>Connect OBS, make the scenes, put the overlays in</span></a>
+    <a href="#guide-alerts"><b>Alerts</b><span>Follows, subs, bits and raids on stream</span></a>
+    <a href="#guide-songs"><b>Song requests</b><span>Viewers queue music for channel points</span></a>
+    <a href="#guide-reward"><b>A reward of your own</b><span>A picture and a sound for channel points</span></a>
+    <a href="#guide-tts"><b>Reading chat aloud</b><span>Pick a voice, decide what's read, get it into OBS</span></a>
+    <a href="#guide-bot"><b>The chat bot</b><span>A command and a timed message</span></a>
+    <a href="#guide-discord"><b>Discord</b><span>The go-live post, clips and the summary</span></a>
+    <a href="#guide-layouts"><b>Layouts</b><span>A whole look of the stream in one click</span></a>
+    <a href="#guide-live"><b>An evening on stream</b><span>The Control Center from the title to the raid</span></a>
+  </div>
+
+  <!-- ................................................................ OBS -->
+  <div class="topic guide">
+  <h3 id="guide-obs">Connect OBS and set up your scenes</h3>
+  <p class="need"><span>About 10 minutes</span><span>OBS Studio 28 or newer</span></p>
+  <p>Homin controls OBS through OBS's own WebSocket server: it switches scenes, adds its overlays as browser sources and
+    shows the preview. Everything below is done once.</p>
+  <ol class="walk">
+    <li><b>Turn on OBS's WebSocket server.</b> In OBS open <b>Tools › WebSocket Server Settings</b>, tick
+      <b>Enable WebSocket server</b>, and click <b>Show Connect Info</b>: you need the port (4455 unless you changed it) and the password.</li>
+    <li><b>Connect from Homin.</b> Open <span class="ui">Settings</span> › <span class="ui">Connections</span> ›
+      <span class="ui">OBS Studio</span>, type the port and password and click <span class="ui">Connect</span>. The dot turns green
+      and the card shows OBS's version and how fast it answers.
+      <figure class="shot"><img src="walk-obs-connect.png" width="1508" height="500" alt="Settings › Connections › OBS Studio, connected" loading="lazy"><figcaption>Connected: the address, OBS's version and the answer time</figcaption></figure>
+      While you're here: <span class="ui">Start OBS with Homin</span> opens OBS for you, <span class="ui">Close OBS with Homin</span>
+      closes it when you quit Homin (never while streaming or recording).</li>
+    <li><b>Make the scenes.</b> On the <span class="ui">OBS</span> page click the sparkles button above the scene list
+      (<span class="ui">Set up my scenes…</span>). Tick what you need — Starting soon, Live, Be right back, Ending soon — and click
+      the button at the bottom. Nothing of yours is deleted or moved; running it twice adds nothing.
+      <figure class="shot"><img src="obs-setup.png" width="1600" height="960" alt="Set up my scenes" loading="lazy"><figcaption>The scenes Homin makes, each with its overlays</figcaption></figure>
+      Each scene gets one shared scene, <i>Homin · Alerts &amp; sound</i>, with alerts, redeems, the Hype Train, TTS and music, so an alert
+      never plays twice when you switch scenes. Tick <span class="ui">Also in my other scenes</span> to add it to scenes you made yourself.</li>
+    <li><b>Add your game and camera in OBS.</b> Homin doesn't add a game, screen or camera capture: OBS asks about them in its own
+      dialogs (on Wayland, the desktop's). Add them to the <i>Live</i> scene in OBS as usual.</li>
+    <li><b>Check the overlays.</b> Open the <span class="ui">Overlays</span> page. The dot next to each overlay says whether it's in OBS
+      at the right size. One that isn't has an <span class="ui">Add to OBS</span> button: it goes into the current scene at the canvas's size
+      (a card, like Now playing, goes top left — move it in OBS). The preview on the right is what OBS draws right now.
+      <figure class="shot"><img src="walk-obs-overlays.png" width="1284" height="700" alt="The Overlays page with the chat overlay picked" loading="lazy"><figcaption>The chat overlay: its settings in the middle, OBS's picture of it on the right, and “In OBS at 1920×1080” under it</figcaption></figure></li>
+    <li><b>Set the countdowns.</b> Under the scene list is the countdown for Starting soon, Be right back and Ending soon. Its gear
+      (<span class="ui">Countdown settings</span>) sets the scene it shows on, how many minutes, its title, what happens at zero and whether it gets a
+      <span class="ui">Button on the Control Center</span>.
+      <figure class="shot"><img src="obs-countdown.png" width="1600" height="960" alt="Countdown settings" loading="lazy"><figcaption>A countdown: its scene, minutes, title and what happens at zero</figcaption></figure></li>
+  </ol>
+  <div class="note"><b>Check it</b>
+    Switch scenes from the OBS page and watch OBS follow. Then turn on <span class="ui">Demo</span> under the overlay list: every overlay fills
+    with samples in OBS for a moment, and everything goes back as it was when it ends.</div>
+  </div>
+
+  <!-- ................................................................ alerts -->
+  <div class="topic guide">
+  <h3 id="guide-alerts">Alerts for follows, subs, bits and raids</h3>
+  <p class="need"><span>About 10 minutes</span><span>OBS connected</span></p>
+  <p>An alert is a card on stream with a text, a sound and a picture. The <b>Events</b> page says what each event shows and
+    says; the <b>Overlays</b> page says how the cards look.</p>
+  <ol class="walk">
+    <li><b>Put the alerts overlay in OBS.</b> <span class="ui">Overlays</span> › <span class="ui">Alerts</span>. If “In OBS” isn't
+      green, click <span class="ui">Add to OBS</span> (Set up my scenes already did it for you). Then pick the look: position, animation,
+      background, size, font and colours. <span class="ui">Test alert</span> under the preview shows one at once.
+      <figure class="shot"><img src="walk-alerts-look.png" width="1284" height="630" alt="Overlays › Alerts" loading="lazy"><figcaption>The alerts' look, with OBS's own picture of a test alert</figcaption></figure></li>
+    <li><b>Set what applies to every alert.</b> Open <span class="ui">Events</span> › <span class="ui">General</span>: the switch for all
+      alerts, how many seconds a card stays, the volume, and the fewest bits and smallest raid worth an alert.
+      <figure class="shot"><img src="walk-alerts-general.png" width="890" height="534" alt="Events › General" loading="lazy"><figcaption>General: the main switch, the preset, time on screen, volume and minimums</figcaption></figure>
+      A <b>preset</b> keeps all of it, the look and each event together. Make one per game and name its stream categories: it switches
+      itself on when you change the category.</li>
+    <li><b>Make each event your own.</b> Pick <b>Follow</b> in the list. Under <span class="ui">Alert on stream</span>: the text
+      (<code>{user}</code> is the viewer), a sound and a picture or a video from the folder buttons. ▶ by the sound plays it only for you;
+      ▶ in the card's header shows a test alert on stream.
+      <figure class="shot"><img src="walk-alerts-follow.png" width="890" height="540" alt="Events › Follow" loading="lazy"><figcaption>A follow: the text, sound and picture, then what TTS says about it</figcaption></figure>
+      <span class="ui">Read aloud</span> under it makes TTS say the event too, ahead of the chat messages waiting. Do the same for New
+      subscription, Resubscription, Gifted subs, Cheer and Raid; the icons in the list show what each one does.</li>
+    <li><b>Make big moments bigger.</b> Bits, gift subs, resubs, raids, Power-ups and the Hype Train have <span class="ui">Bigger alerts</span>:
+      click <b>+ Add</b>, set from how many (bits, months, viewers…) and give it its own text, sound or picture. The biggest one reached
+      shows; what it leaves empty comes from the usual alert.
+      <figure class="shot"><img src="walk-alerts-cheer.png" width="890" height="540" alt="Events › Cheer (bits)" loading="lazy"><figcaption>Cheer: the usual alert, then Bigger alerts for 100 bits and up</figcaption></figure></li>
+    <li><b>Welcome raiders.</b> Under <b>Raid</b>, <span class="ui">Welcome the raid</span> greets them in chat, gives the raider
+      Twitch's shoutout and can switch to a scene or show a source in OBS for a while — from a number of viewers on.
+      <span class="ui">Try it now</span> tests it with your own channel as the raider.
+      <figure class="shot"><img src="walk-tts-events.png" width="890" height="700" alt="Events › Raid" loading="lazy"><figcaption>Raid: the alert, what TTS says, and the welcome</figcaption></figure></li>
+  </ol>
+  <div class="note"><b>Check it</b>
+    The ⚡ button in the Activity card on the Control Center sends a test event through everything — the feed, TTS and the alert on
+    stream — without a real viewer. <span class="ui">Recent alerts</span> on the right of the Events page shows any of them again.</div>
+  </div>
+
+  <!-- ................................................................ songs -->
+  <div class="topic guide">
+  <h3 id="guide-songs">Song requests for channel points</h3>
+  <p class="need"><span>About 10 minutes</span><span>Twitch affiliate or partner</span><span>OBS connected</span></p>
+  <p>A viewer redeems a reward and writes a YouTube or Spotify link, or just a song's name. Homin checks it against your rules, puts it in
+    the queue, answers in chat, and refunds the points when it doesn't fit.</p>
+  <ol class="walk">
+    <li><b>Add the reward.</b> On the <span class="ui">Redeems</span> page click <span class="ui">New…</span>. On the
+      <span class="ui">Ready-made</span> tab, next to <span class="ui">Song Request</span>, click <span class="ui">Add</span>.
+      <span class="ui">Priority Song Request</span> (jumps to the front) and <span class="ui">Skip Song</span> are right under it.
+      <figure class="shot"><img src="walk-songs-presets.png" width="656" height="896" alt="New reward or automation › Ready-made" loading="lazy"><figcaption>Ready-made rules: the music ones first</figcaption></figure></li>
+    <li><b>Set the price and switch it on.</b> The new rule opens on the right, switched off. Set the <span class="ui">Cost</span>, check the
+      description viewers see, and turn on the switch by the title: Homin creates the reward on Twitch, and the line under the title
+      says <i>On Twitch: viewers can redeem it</i>. Changes save themselves.
+      <figure class="shot"><img src="walk-songs-rule.png" width="1194" height="560" alt="The Song Request rule" loading="lazy"><figcaption>The rule: on Twitch, its cost and colour, and its one action, Song Request</figcaption></figure></li>
+    <li><b>Set your rules.</b> Open <span class="ui">Player</span> › <span class="ui">Song requests</span>. Pick where songs may come from
+      (YouTube, your music folder, Spotify) and where a plain song name is searched. <span class="ui">Requests without a link</span> ›
+      <span class="ui">Links only</span> makes viewers send links. Under <b>Limits</b>: the longest song, how many each viewer may
+      have waiting, the queue's size, the pause between a viewer's requests, repeats and explicit songs.
+      <figure class="shot"><img src="walk-songs-rules.png" width="880" height="760" alt="Player › Song requests" loading="lazy"><figcaption>Where songs come from and the limits</figcaption></figure></li>
+    <li><b>Word the replies.</b> The <span class="ui">Chat replies</span> tab next to it holds what Homin writes when a song is queued, plays
+      at once, is refused (<code>{reason}</code> says why, <code>{refund}</code> that the points came back) and starts later. Each has
+      its own switch; a reply that's off stays quiet, the request still works.
+      <figure class="shot"><img src="walk-songs-replies.png" width="880" height="300" alt="Player › Song requests › Chat replies" loading="lazy"><figcaption>The four replies, each with its switch</figcaption></figure></li>
+    <li><b>Get the music into the stream.</b> Viewers hear the player only if OBS captures it. <span class="ui">Player settings</span> ›
+      <span class="ui">Music on stream</span>: on Linux, <span class="ui">Mix the music into one sound device</span> makes one
+      <i>Homin Music</i> device for the player and any program you tick (Spotify, Pear Desktop…), with an <span class="ui">Add to OBS</span>
+      button. Elsewhere use <span class="ui">Overlays</span> › <span class="ui">Music</span>, a browser source that plays the songs.
+      <figure class="shot"><img src="walk-songs-stream.png" width="880" height="600" alt="Player settings › Music on stream" loading="lazy"><figcaption>The music mix: which programs go to the stream and what you hear of it</figcaption></figure></li>
+    <li><b>Show what's playing.</b> <span class="ui">Overlays</span> › <span class="ui">Now playing</span> is a card with the cover, title,
+      who asked for it and what's next. Pick its style and colours and click <span class="ui">Add to OBS</span>; it lands top left,
+      so drag it where you want it in OBS.
+      <figure class="shot"><img src="walk-songs-overlay.png" width="1284" height="640" alt="Overlays › Now playing" loading="lazy"><figcaption>The Now playing card with its preview</figcaption></figure></li>
+    <li><b>Watch the queue.</b> <span class="ui">Player</span> › <span class="ui">Now Playing</span> shows the song, its source and who asked for
+      it, and the queue next to it: drag to reorder, save one to a playlist or remove it. A playlist marked as <b>fallback</b> plays
+      whenever there are no requests.
+      <figure class="shot"><img src="walk-songs-queue.png" width="1284" height="720" alt="Player › Now Playing" loading="lazy"><figcaption>Now playing, with four requests waiting (each with who asked)</figcaption></figure></li>
+  </ol>
+  <div class="note"><b>Check it</b>
+    On the rule, type a song's name into the field at the bottom and click <span class="ui">Test Redeem</span>: it runs like a real redeem,
+    without points, and says what happened. Moderators also have <code>!sr</code> and <code>!skip</code> on the Chat Bot page (off at first).</div>
+  </div>
+
+  <!-- ................................................................ reward -->
+  <div class="topic guide">
+  <h3 id="guide-reward">A reward of your own: a picture and a sound</h3>
+  <p class="need"><span>About 5 minutes</span><span>Twitch affiliate or partner</span><span>OBS connected</span></p>
+  <p>The same steps make any reward: “Hydrate!” here shows a glass of water with a ding and tells chat to drink.</p>
+  <ol class="walk">
+    <li><b>Start a reward.</b> <span class="ui">Redeems</span> › <span class="ui">New…</span> › <span class="ui">Reward</span>. Type the
+      name viewers see, the price, and pick what happens first — <span class="ui">Show a picture</span>, say. Click
+      <span class="ui">Create</span>.
+      <figure class="shot"><img src="walk-reward-new.png" width="656" height="620" alt="New reward or automation › Reward" loading="lazy"><figcaption>A reward from scratch: its name, cost and first action</figcaption></figure></li>
+    <li><b>Pick the picture.</b> The media library opens by itself. Pick a built-in picture, or drop your own files onto the window
+      (or <span class="ui">Import</span>): they stay in the library for every rule.
+      <figure class="shot"><img src="walk-reward-media.png" width="736" height="576" alt="Choose a picture" loading="lazy"><figcaption>The media library: your files on top, the built-in ones under them</figcaption></figure></li>
+    <li><b>Set the action.</b> Each action unfolds into its settings: where the picture shows (or <span class="ui">Custom</span>,
+      to drag it on a small screen), how big, for how long, the fade, and a sound to play with it. ▶ on the action's row tries
+      just that action on stream.
+      <figure class="shot"><img src="walk-reward-actions.png" width="1198" height="430" alt="A Show Image action unfolded" loading="lazy"><figcaption>Show Image: the picture, its place and size, how long, and its sound</figcaption></figure></li>
+    <li><b>Add more actions.</b> <span class="ui">Add Action</span> opens a search: type “chat”, “sound” or “OBS”. Actions run one after
+      another, top to bottom; drag them by the dots to reorder. Here a <span class="ui">Send Chat Message</span> follows the picture, with
+      <code>{user}</code> for the viewer who redeemed.
+      <figure class="shot"><img src="walk-reward-add.png" width="576" height="576" alt="Add Action" loading="lazy"><figcaption>Every action, grouped and searchable</figcaption></figure></li>
+    <li><b>Set the limits.</b> Under the actions, <span class="ui">Limits</span>: a cooldown for everyone and for each viewer, how many times
+      per stream and per viewer, and what happens if it's redeemed while it's still on screen.
+      <figure class="shot"><img src="walk-reward-limits.png" width="1198" height="500" alt="Actions and Limits" loading="lazy"><figcaption>Two actions in order, then the limits</figcaption></figure></li>
+    <li><b>Make sure the redeems overlay is in OBS</b> (Set up my scenes adds it). If it isn't, the rule's line under its title says so,
+      with a button that adds it. <span class="ui">Overlays</span> › <span class="ui">Redeems</span> sets how much may play at once.
+      <figure class="shot"><img src="walk-reward-overlay.png" width="1284" height="560" alt="Overlays › Redeems" loading="lazy"><figcaption>The redeems overlay: its limits and OBS's picture of it</figcaption></figure></li>
+    <li><b>Switch it on.</b> The switch by the title puts the reward on your channel. Until then nobody sees it, so you can test as long as you like.</li>
+  </ol>
+  <div class="note"><b>Check it</b>
+    <span class="ui">Test Redeem</span> at the foot of the rule runs it without spending points and shows the result under it.
+    The ready-made rules (Confetti, Star rain, a death counter, Camera off…) are worth a look first: ▶ on one plays it without adding it.</div>
+  </div>
+
+  <!-- ................................................................ TTS -->
+  <div class="topic guide">
+  <h3 id="guide-tts">Reading chat aloud (TTS)</h3>
+  <p class="need"><span>About 10 minutes, plus the download</span><span>OBS connected</span></p>
+  <p>TTS reads chat, the TTS reward and events in a voice you pick, with Ukrainian and English in one voice if you like.</p>
+  <ol class="walk">
+    <li><b>Pick an engine.</b> On the <span class="ui">TTS</span> page click the gear by the <span class="ui">Engine</span> list. Each engine says what it's good at, what to know, and how much disk and memory it takes.
+      <span class="ui">Install</span> is one click; a new engine becomes the current one by itself.
+      <figure class="shot"><img src="walk-tts-engines.png" width="656" height="916" alt="Voice engines" loading="lazy"><figcaption>The engines on this PC first, then those you can install</figcaption></figure>
+      For Ukrainian and English in one voice, take <b>Supertonic 3</b>; for the most natural Ukrainian, <b>StyleTTS2</b> (several GB);
+      for something small, <b>Piper</b>.</li>
+    <li><b>Pick a voice and try it.</b> Set the <span class="ui">Language</span>, <span class="ui">Voice</span>, speed and volume on the left.
+      Type something into the field under <b>Playback</b> and click <span class="ui">Test</span>.
+      <figure class="shot"><img src="walk-tts-page.png" width="1536" height="826" alt="The TTS page" loading="lazy"><figcaption>Left: engine and voice. Middle: playback, the queue and “In OBS”. Right: what's read</figcaption></figure></li>
+    <li><b>Let OBS hear it.</b> Under <b>Playback</b>, <span class="ui">In OBS</span> says whether OBS hears the speech. If it doesn't,
+      <span class="ui">Add to OBS</span> adds an audio capture of <i>Homin TTS</i> to the current scene. With OBS on another PC, use the
+      <span class="ui">TTS overlay</span> (a browser source) instead.</li>
+    <li><b>Decide what's read.</b> The <span class="ui">Filters</span> tab on the right: all of chat, chat without redeems, or only the
+      TTS reward; replies and names; and what to skip — commands, links, emotes, GIFs, overlong messages.</li>
+    <li><b>Skip people and words.</b> <span class="ui">Users &amp; Words</span>: who is never read (bots are already listed) and words
+      that make a message skipped. <span class="ui">Aliases</span> says how to read a word or a nickname.
+      <figure class="shot"><img src="walk-tts-lists.png" width="436" height="600" alt="TTS › Users &amp; Words" loading="lazy"><figcaption>Ignored users, one per line, and ignored words</figcaption></figure>
+      One viewer's own name, voice or effect: right-click their message in chat › <span class="ui">TTS for this viewer…</span></li>
+    <li><b>Let viewers play with effects</b> (optional). The <span class="ui">Effects</span> tab: <code>(demon) words</code> in a message are
+      said in that effect, with rules for who may and how often. <span class="ui">Sound tags</span> play a short sound between the words.
+      <figure class="shot"><img src="walk-tts-effects.png" width="436" height="836" alt="TTS › Effects" loading="lazy"><figcaption>Effect tags, sound tags and their rules</figcaption></figure></li>
+    <li><b>Read events too.</b> Each event on the <span class="ui">Events</span> page has a <span class="ui">Read aloud</span> card
+      with its own text (see the raid in <a href="#guide-alerts">Alerts</a>). The ready-made <span class="ui">TTS Message</span> reward
+      reads a viewer's message for points.</li>
+  </ol>
+  <div class="note"><b>Check it</b>
+    Click <span class="ui">Test</span> and watch the <i>Homin TTS</i> meter move in OBS's mixer. The top bar's <span class="ui">Pause TTS</span>
+    stops reading at any moment; a message a moderator deletes is never read.</div>
+  </div>
+
+  <!-- ................................................................ bot -->
+  <div class="topic guide">
+  <h3 id="guide-bot">The chat bot: a command and a timed message</h3>
+  <p class="need"><span>About 5 minutes</span><span>Twitch connected</span></p>
+  <p>The bot answers from your own account. Nothing is posted until you switch it on.</p>
+  <ol class="walk">
+    <li><b>Switch the bot on.</b> On the <span class="ui">Chat Bot</span> page turn on the switch in the <b>Commands</b> card's header.
+      The example commands are listed below, each with its own switch and how often it was used.
+      <figure class="shot"><img src="walk-bot-page.png" width="1536" height="826" alt="The Chat Bot page" loading="lazy"><figcaption>Commands on the left; timed messages and More in chat on the right</figcaption></figure></li>
+    <li><b>Make a command.</b> Click <span class="ui">New command</span>. Type its name without the <code>!</code>, other names if you like,
+      and the answer. A click on a variable puts it in the answer: <code>{user}</code> is who asked, <code>{uptime}</code> how long you've
+      been live, <code>{song}</code> what's playing. The line under the variables shows how the answer will look.
+      <figure class="shot"><img src="walk-bot-command.png" width="616" height="635" alt="New command" loading="lazy"><figcaption><code>!discord</code> with two other names and a 30-second cooldown</figcaption></figure></li>
+    <li><b>Decide who and how often.</b> <span class="ui">Who can use it</span> (everyone, followers and up, subscribers, VIPs, moderators,
+      only you) and a cooldown for everyone and per viewer; moderators never wait. <span class="ui">Posted as</span> can make it a highlighted
+      Twitch announcement. <span class="ui">Also</span> lets the command do more: a shoutout, a reward's actions, a counter, the music.
+      Click <span class="ui">Save</span>.</li>
+    <li><b>Add a timed message.</b> In <b>Timed messages</b> click <b>+</b>. Write the text, every how many minutes, and after how many chat
+      messages, so an empty chat isn't cluttered. Timers run only while you're live.
+      <figure class="shot"><img src="walk-bot-timer.png" width="576" height="514" alt="Edit timed message" loading="lazy"><figcaption>Every 30 minutes, and only after 5 messages in chat</figcaption></figure></li>
+    <li><b>The rest is one switch each</b> under <b>More in chat</b>: telling chat about ad breaks, welcoming first-time chatters,
+      the raid welcome, a giveaway and quotes.</li>
+  </ol>
+  <div class="note"><b>Check it</b>
+    Type <code>!discord</code> in your own chat. A command on cooldown stays quiet; the bot never answers itself, and TTS doesn't read it.</div>
+  </div>
+
+  <!-- ................................................................ discord -->
+  <div class="topic guide">
+  <h3 id="guide-discord">Discord: the go-live post, clips and the summary</h3>
+  <p class="need"><span>About 5 minutes</span><span>Manage Webhooks on the server</span></p>
+  <p>Homin posts through webhooks: no bot, nothing to make on Discord's developer portal.</p>
+  <ol class="walk">
+    <li><b>Pick the channels.</b> On the <span class="ui">Discord</span> page open <span class="ui">Channels</span> and click
+      <span class="ui">Pick in Discord</span> by the first row. In the browser choose the server and channel, click <b>Authorize</b>, and
+      close the tab when it says <b>Discord connected</b>. For clips or recaps type a name, click <span class="ui">Add a channel</span>
+      and pick it the same way.
+      <figure class="shot"><img src="walk-discord-channels.png" width="890" height="428" alt="Discord › Channels" loading="lazy"><figcaption>Three channels, each with its own webhook; who posts is under them</figcaption></figure></li>
+    <li><b>Write the go-live post.</b> <span class="ui">Go-live announcement</span>: the channel it goes to, the text
+      (<code>{title}</code>, <code>{category}</code>, <code>{url}</code>), whom to mention, and a card with the title, category and a picture.
+      The preview below shows it as Discord will. It's updated when the title or category changes and marked ended after the stream.
+      <figure class="shot"><img src="walk-discord-announce.png" width="1270" height="800" alt="Discord › Go-live announcement" loading="lazy"><figcaption>The announcement, its preview, and what was posted lately on the right</figcaption></figure></li>
+    <li><b>Post clips.</b> <span class="ui">Clips</span>: pick a channel, and every clip you make in the Clips window goes there.
+      <figure class="shot"><img src="walk-discord-clips.png" width="890" height="246" alt="Discord › Clips" loading="lazy"><figcaption>Clips go to their own channel</figcaption></figure></li>
+    <li><b>Post the summary.</b> <span class="ui">Stream summary</span>: the stream in numbers — length, viewers, new followers, subs, chat —
+      a few minutes after it ends, in case it comes back.
+      <figure class="shot"><img src="walk-discord-summary.png" width="890" height="184" alt="Discord › Stream summary" loading="lazy"><figcaption>The summary goes to Recaps</figcaption></figure></li>
+  </ol>
+  <div class="note"><b>Check it</b>
+    <span class="ui">Post a test announcement</span> on the announcement's pane posts it without pinging anyone. <span class="ui">Posted lately</span>
+    on the right lists everything that went out, and what didn't with Discord's reason.</div>
+  </div>
+
+  <!-- ................................................................ layouts -->
+  <div class="topic guide">
+  <h3 id="guide-layouts">Layouts: a whole look in one click</h3>
+  <p class="need"><span>About 5 minutes</span><span>OBS connected</span></p>
+  <p>A layout remembers how a few OBS sources and Homin's overlays look right now, and puts all of it back in one click: a webcam frame and chat
+    cover per game, a spec, a mood.</p>
+  <ol class="walk">
+    <li><b>Arrange the stream</b> the way you want it in OBS: the camera where it goes, the frames and covers shown or hidden.</li>
+    <li><b>Save it.</b> On the <span class="ui">OBS</span> page open the <span class="ui">Layouts</span> tab next to
+      <span class="ui">Scenes</span> and click <span class="ui">New layout</span>. Name it, pick an icon, and tick what it keeps: for each source
+      <span class="ui">Shown</span>, <span class="ui">Place</span> or <span class="ui">Picture</span>; whether to switch to this scene;
+      the look of the Now playing card and the chat overlay; an alerts or style preset; a TTS effect.
+      <figure class="shot"><img src="walk-layouts-save.png" width="496" height="709" alt="Save current as layout" loading="lazy"><figcaption>A layout keeps only what is ticked, as it is now</figcaption></figure>
+      A layout touches nothing it doesn't keep, so a game's layout never changes your Be right back scene.</li>
+    <li><b>Apply it.</b> Click it in the list. The one applied stays lit while everything it keeps is as it set it.
+      <figure class="shot"><img src="walk-layouts-panel.png" width="1536" height="826" alt="The OBS page with the Layouts tab" loading="lazy"><figcaption>The Layouts tab beside the preview, with the new layout</figcaption></figure></li>
+    <li><b>Reach it from anywhere:</b> <span class="ui">Button on the Control Center</span> (ticked at first), the hotkeys
+      <span class="ui">Layout 1–4</span>, the phone remote and the Stream Deck. Before changing anything Homin checks that every
+      source and picture is still there; if OBS refuses halfway, it puts everything back.</li>
+  </ol>
+  <div class="note"><b>Tip</b>
+    Layouts that switch to the same scene count as one game's: the Control Center shows only the game on now, and its last layout is offered
+    when the game starts. <span class="ui">Fade out</span> at the bottom of the tab makes the change smooth.</div>
+  </div>
+
+  <!-- ................................................................ live -->
+  <div class="topic guide">
+  <h3 id="guide-live">An evening on stream from the Control Center</h3>
+  <p class="need"><span>The whole stream</span></p>
+  <p>The <span class="ui">Control Center</span> is the page to keep open while live: chat on the left, OBS's picture in the middle,
+    the controls under it and everything that happens on the right.</p>
+  <figure class="shot"><img src="walk-live-control.png" width="1536" height="826" alt="Control Center during a stream" loading="lazy"><figcaption>Chat, the preview, Stream Controls and Twitch, On Stream and Activity</figcaption></figure>
+  <ol class="walk">
+    <li><b>Title and category.</b> Click the title line on the Twitch card: <span class="ui">Stream Info</span> has the title, category and
+      tags, saved with <span class="ui">Update</span>. The folder button keeps them as profiles, to put on in one click next time.
+      <figure class="shot"><img src="walk-live-info.png" width="576" height="263" alt="Stream Info" loading="lazy"><figcaption>The title, category and tags</figcaption></figure></li>
+    <li><b>Go live.</b> <span class="ui">Start Streaming</span> first looks for what may be wrong — a muted mic, a hidden camera, an overlay
+      that didn't load, TTS paused, no category — and says what, with <span class="ui">Start anyway</span>. Start on the Starting soon scene
+      with its countdown button under <b>On Stream</b>.</li>
+    <li><b>Talk to chat.</b> Click a name for the viewer card: how long they've followed, their sub, their last lines, redeems and song requests,
+      with a shoutout, a timeout and a ban at hand. Right-click a message to reply, pin it, send it to TTS or moderate it.
+      <figure class="shot"><img src="walk-live-viewer.png" width="476" height="425" alt="A viewer card" loading="lazy"><figcaption>A viewer card: badges, what they did here and the buttons</figcaption></figure></li>
+    <li><b>Save the moments.</b> <span class="ui">Create Clip</span> only saves the moment; nothing shows on Twitch yet. Later, in the
+      <span class="ui">Clips</span> window (the button next to it), set where each clip starts, how long it is and its title, watch it, and click
+      <span class="ui">Create clip</span>.
+      <figure class="shot"><img src="walk-live-clips.png" width="976" height="336" alt="The Clips window" loading="lazy"><figcaption>A saved moment, its start, length and title, waiting to be made</figcaption></figure></li>
+    <li><b>Raid.</b> The magnifier by the raid field on the Twitch card opens <span class="ui">Find a channel to raid</span>: who's live in your
+      category and languages, biggest first. Click a card for a closer look at their stream and chat, or <span class="ui">Raid</span> at once.
+      <figure class="shot"><img src="walk-live-raid.png" width="1556" height="916" alt="Find a channel to raid" loading="lazy"><figcaption>Channels live in your category, each with a Raid button</figcaption></figure></li>
+    <li><b>Wrap up.</b> A click on <span class="ui">LIVE</span> at the top of the menu opens the <span class="ui">Stream summary</span>:
+      the stream in numbers, to copy as text, as chapters for a YouTube description, or to post to Discord (it can post itself after each stream).
+      <figure class="shot"><img src="walk-live-summary.png" width="576" height="542" alt="Stream summary" loading="lazy"><figcaption>The evening in numbers</figcaption></figure></li>
+  </ol>
+  <div class="note"><b>Tip</b>
+    Ctrl+K finds any page, setting or action by name. Drag a card by its title to rearrange the Control Center; the button by the page's
+    title hides the cards you don't use.</div>
+  </div>
+</article>
 
 <!-- ============================================================ install -->
 <article id="install">
