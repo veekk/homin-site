@@ -104,29 +104,6 @@
   .reveal.in { opacity: 1; transform: none; }
   .reveal.d1 { transition-delay: .1s; } .reveal.d2 { transition-delay: .2s; } .reveal.d3 { transition-delay: .3s; }
 
-  /* ---------- one window instead of five: the apps fly in and then circle the one window */
-  .merge { position: relative; height: 520px; --r0: 330px; --r1: 200px; --size: 112px; }
-  .orbit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; animation: spin 50s linear infinite paused; }
-  .merge.in .orbit, .merge.in .app > div { animation-play-state: running; }
-  .app { position: absolute; width: var(--size); height: var(--size); left: calc(var(--size) / -2); top: calc(var(--size) / -2);
-         border-radius: 22px; border: 1px solid var(--line); background: rgba(21,26,58,.9); display: grid; place-items: center;
-         text-align: center; font-size: 13px; color: var(--muted); padding: 8px;
-         transform: rotate(var(--a)) translate(var(--r0)) rotate(calc(-1 * var(--a)));
-         transition: transform 1.3s cubic-bezier(.6,0,.2,1), border-color 1s, box-shadow 1s; }
-  .app > div { animation: spin 50s linear infinite reverse paused; }
-  .app svg { width: 30px; height: 30px; margin: 0 auto 6px; stroke: var(--c, #fff); display: block; }
-  .orbit > :nth-child(1) { --c: var(--c1); } .orbit > :nth-child(2) { --c: var(--c4); } .orbit > :nth-child(3) { --c: var(--c3); }
-  .orbit > :nth-child(4) { --c: var(--c5); } .orbit > :nth-child(5) { --c: var(--c2); } .orbit > :nth-child(6) { --c: #febc2e; }
-  .merge.in .app { transform: rotate(var(--a)) translate(var(--r1)) rotate(calc(-1 * var(--a))) scale(.78);
-                   border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 0 28px color-mix(in srgb, var(--c) 30%, transparent); }
-  .merge .one { position: absolute; left: 50%; top: 50%; width: 230px; margin: -115px 0 0 -115px; border-radius: 30px; padding: 26px 20px; text-align: center;
-                background: linear-gradient(140deg, var(--violet), var(--deep)); border: 1px solid rgba(159,244,255,.25);
-                transform: scale(.4); opacity: 0; transition: transform .9s .9s cubic-bezier(.2,1.4,.4,1), opacity .6s .9s; }
-  .merge.in .one { transform: none; opacity: 1; box-shadow: 0 0 80px rgba(109,63,224,.45); }
-  .merge .one img { width: 96px; margin: 0 auto 12px; }
-  .merge .one b { font-family: var(--display); font-size: 22px; display: block; }
-  .merge .one span { color: var(--muted); font-size: 14px; }
-
   /* ---------- tour */
   .tour { display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: start; }
   .tabs { display: flex; flex-direction: column; gap: 4px; }
@@ -242,6 +219,19 @@
   .grid > :nth-child(5n+1) { --c: var(--c1); } .grid > :nth-child(5n+2) { --c: var(--c4); } .grid > :nth-child(5n+3) { --c: var(--c3); }
   .grid > :nth-child(5n+4) { --c: var(--c5); } .grid > :nth-child(5n+5) { --c: var(--c2); }
 
+  /* ---------- what's new: one card per recent feature, its details in the wiki */
+  .news { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .new { border-radius: 18px; padding: 22px 20px; background: rgba(255,255,255,.035); border: 1px solid var(--line);
+         display: flex; flex-direction: column; gap: 8px; }
+  .new i { font-style: normal; font-size: 26px; }
+  .new h3 { font-size: 17px; }
+  .new p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.45; flex: 1; }
+  .new code { font-size: 13px; background: rgba(255,255,255,.07); padding: 1px 5px; border-radius: 5px; }
+  .new a { color: #9ff4ff; font-size: 14px; font-weight: 700; text-decoration: none; }
+  .new a:hover { text-decoration: underline; }
+  @media (max-width: 960px) { .news { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .news { grid-template-columns: 1fr; } }
+
   /* ---------- deck */
   .deck { display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; align-items: center; }
   .decks { position: relative; aspect-ratio: 4 / 3; }
@@ -257,12 +247,7 @@
   .bullets b { display: block; }
   .bullets span { color: var(--muted); font-size: 15px; }
 
-  /* ---------- values + closing */
-  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .value { border-radius: 20px; padding: 30px 26px; background: linear-gradient(140deg, rgba(45,26,94,.8), rgba(21,26,58,.8)); border: 1px solid var(--line); }
-  .value .big { font-size: 40px; display: block; margin-bottom: 12px; }
-  .value b { font-family: var(--display); font-size: 20px; display: block; margin-bottom: 6px; }
-  .value span { color: var(--muted); font-size: 15px; }
+  /* ---------- closing */
   .closing { text-align: center; overflow: hidden; }
   .closing .ringline { width: 140px; height: 5px; border-radius: 5px; background: var(--ring); margin: 0 auto 30px; }
   .closing h2 { font-size: clamp(32px, 5vw, 60px); }
@@ -285,9 +270,14 @@
   .os code { font-size: 13px; background: rgba(255,255,255,.07); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
   .dl-note { margin-top: 22px; color: var(--muted); font-size: 15px; }
   .dl-note a { color: var(--ink); }
-  .exp { margin-top: 18px; border-radius: 20px; padding: 24px 26px; border: 1px dashed var(--line);
-         background: rgba(255,255,255,.02); display: flex; flex-direction: column; gap: 12px; }
+  .exp { margin-top: 18px; border-radius: 20px; padding: 18px 26px; border: 1px dashed var(--line);
+         background: rgba(255,255,255,.02); }
   .exp[hidden] { display: none; }
+  .exp summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; }
+  .exp summary::-webkit-details-marker { display: none; }
+  .exp summary::after { content: "▾"; margin-left: auto; color: var(--muted); transition: transform .2s; }
+  .exp[open] summary::after { transform: rotate(180deg); }
+  .exp[open] > :not(summary) { margin-top: 12px; }
   .exp h3 { font-size: 19px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .exp p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
   .exp .files { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -299,9 +289,6 @@
     .grid { grid-template-columns: repeat(2, 1fr); }
     .tabs { flex-direction: row; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
     .tabs button { white-space: nowrap; flex: none; }   /* overflow: hidden would let them shrink to the icon */
-    .values { grid-template-columns: 1fr; }
-    .merge { height: 440px; --r0: 240px; --r1: 160px; --size: 92px; }
-    .app { font-size: 11.5px; }
     section { padding: 80px 0; }
   }
   @media (max-width: 640px) {
@@ -350,7 +337,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><img src="app-icon.svg" alt="">Homin</a>
     <div class="links">
-      <a href="#tour">Tour</a><a href="#demo">Try it</a><a href="#deck">Deck</a><a href="#all">Everything</a><a href="wiki.html">Wiki</a>
+      <a href="#tour">Tour</a><a href="#demo">Try it</a><a href="#new">New</a><a href="#all">Everything</a><a href="wiki.html">Wiki</a>
       <a href="../" hreflang="uk" lang="uk" title="Українською">УКР</a>
       <a class="btn ghost" href="#download">Download ↓</a>
     </div>
@@ -385,26 +372,6 @@
     </div>
   </div>
 </header>
-
-<!-- ============================================================ one window -->
-<section>
-  <div class="wrap">
-    <div class="kicker reveal">What's inside</div>
-    <h2 class="reveal d1">Six apps — <span class="grad">one window</span></h2>
-    <p class="lead2 reveal d2">The bot, alerts, player, text to speech and the OBS panel work together and know about each other.</p>
-    <div class="merge" id="merge">
-      <div class="orbit">
-        <div class="app"><div><svg><use href="#i-bot"/></svg>Chat bot</div></div>
-        <div class="app"><div><svg><use href="#i-bell"/></svg>Alerts</div></div>
-        <div class="app"><div><svg><use href="#i-music"/></svg>Player</div></div>
-        <div class="app"><div><svg><use href="#i-voice"/></svg>Text to speech</div></div>
-        <div class="app"><div><svg><use href="#i-obs"/></svg>OBS panel</div></div>
-        <div class="app"><div><svg><use href="#i-discord"/></svg>Discord</div></div>
-      </div>
-      <div class="one"><img src="app-icon.svg" alt=""><b>Homin</b><span>all together, no clashes</span></div>
-    </div>
-  </div>
-</section>
 
 <!-- ============================================================ tour -->
 <section id="tour">
@@ -482,71 +449,17 @@
   </div>
 </section>
 
-<!-- ============================================================ new: YouTube Music in Pear, Windows -->
-<section id="pear">
+<!-- ============================================================ what's new: a card each, the details in the wiki -->
+<section id="new">
   <div class="wrap">
     <div class="kicker reveal">New</div>
-    <h2 class="reveal d1">YouTube Music without ads — <span class="grad">and Windows catches up</span></h2>
-    <p class="lead2 reveal d2" style="margin-bottom:28px">YouTube requests play in your own Premium, and Windows gets game
-      detection and the music mix, which were Linux-only until now.</p>
-    <ul class="bullets">
-      <li class="reveal d1"><i>🍐</i><div><b>Pear Desktop</b><span>With YouTube Music Premium, songs from the queue play in the YouTube Music app in your own account: no ads, no bot checks.</span></div></li>
-      <li class="reveal d2"><i>🎮</i><div><b>Games on Windows</b><span>Steam, Epic, GOG, Battle.net, EA app and Ubisoft Connect: a game starts — its category, title and layout in one click.</span></div></li>
-      <li class="reveal d3"><i>🎧</i><div><b>One music source</b><span>Spotify, Pear and Homin's player reach OBS through the one Music source on Windows too.</span></div></li>
-      <li class="reveal d1"><i>❔</i><div><b>Explained in place</b><span>A “?” beside the trickier settings, a setup wizard that knows the new things, and Worth a look after an update.</span></div></li>
-    </ul>
-    <p class="reveal d2" style="margin-top:28px"><a class="btn ghost" href="wiki.html#connect-pear">Connecting Pear — in the wiki →</a></p>
-  </div>
-</section>
-
-<!-- ============================================================ recently: YouTube Live -->
-<section id="youtube">
-  <div class="wrap">
-    <div class="kicker reveal">Recently</div>
-    <h2 class="reveal d1">YouTube Live — <span class="grad">beside Twitch</span></h2>
-    <p class="lead2 reveal d2" style="margin-bottom:28px">Stream to both, and Homin treats it as one stream: one chat,
-      one title, one Discord announcement, each platform in the summary.</p>
-    <ul class="bullets">
-      <li class="reveal d1"><i>💬</i><div><b>One chat</b><span>YouTube's messages in Homin's chat, TTS and the chat overlay, each with its platform's icon. Reply, delete, time out and ban there too.</span></div></li>
-      <li class="reveal d2"><i>💛</i><div><b>Super Chats and members</b><span>In Activity, with their own alert, spoken line and script; a Super Chat is the viewer's money in their currency.</span></div></li>
-      <li class="reveal d3"><i>✏️</i><div><b>One title</b><span>The title set in Homin goes to the YouTube broadcast too, and the Discord announcement carries its link.</span></div></li>
-      <li class="reveal d1"><i>🎮</i><div><b>Layouts by game</b><span>The On Stream card shows only the game on now, and one switch turns the camera on or off in every scene at once.</span></div></li>
-    </ul>
-    <p class="reveal d2" style="margin-top:28px"><a class="btn ghost" href="wiki.html#connect-youtube">How to connect it — in the wiki →</a></p>
-  </div>
-</section>
-
-<!-- ============================================================ recently: voices and effects -->
-<section id="voices">
-  <div class="wrap">
-    <div class="kicker reveal">Recently</div>
-    <h2 class="reveal d1">Text to speech — <span class="grad">a voice you like</span></h2>
-    <p class="lead2 reveal d2" style="margin-bottom:28px">A new Ukrainian engine with voices of your own, voice effects
-      chat asks for, and an honest word on what each engine is good at.</p>
-    <ul class="bullets">
-      <li class="reveal d1"><i>☁️</i><div><b>Online voices</b><span>Azure Speech, ElevenLabs, Google Cloud and OpenAI, with your own key kept in the OS keyring. Used only when you pick them.</span></div></li>
-      <li class="reveal d2"><i>🇺🇦</i><div><b>HolosTTS</b><span>26 Ukrainian voices on the processor — and your own: from a few recordings made right in Homin, or by mixing two voices. Share a voice as a file.</span></div></li>
-      <li class="reveal d3"><i>⚖️</i><div><b>Honest about each engine</b><span>In the Engines window each one says what it's good at and what to know before choosing it.</span></div></li>
-      <li class="reveal d1"><i>😈</i><div><b>Voice effects</b><span>Demon, ghost, robot, chipmunk… Viewers write <code>(demon)</code> before their words, a redeem curses someone in chat, and <code>(bonk)</code> drops in a sound.</span></div></li>
-    </ul>
-    <p class="reveal d2" style="margin-top:28px"><a class="btn ghost" href="wiki.html#tts-engines">How it works — in the wiki →</a></p>
-  </div>
-</section>
-
-<!-- ============================================================ new: game overlay -->
-<section id="game-overlay">
-  <div class="wrap">
-    <div class="kicker reveal">Recently</div>
-    <h2 class="reveal d1">The game overlay — <span class="grad">stream without leaving the game</span></h2>
-    <p class="lead2 reveal d2" style="margin-bottom:28px">Streaming from one monitor? Now everything that matters sits over
-      the game, just for you: viewers don't see it, and clicks go through it.</p>
-    <ul class="bullets">
-      <li class="reveal d1"><i>🎮</i><div><b>All of it over the game</b><span>Whether you're live and a muted mic, chat, Activity, the song, the countdown and who's speaking in Discord — each part switched on by itself.</span></div></li>
-      <li class="reveal d2"><i>🖱️</i><div><b>Arrange it right over the game</b><span>Drag the parts where they should go, snapping to a grid, with samples in each; a layout for each game.</span></div></li>
-      <li class="reveal d3"><i>🎛️</i><div><b>A panel one key away</b><span>Your mic, scenes, music, a marker, a clip and chat — over the game; Esc gives the game back.</span></div></li>
-      <li class="reveal d1"><i>🛡️</i><div><b>Nothing put into the game</b><span>Separate windows over the game, never inside it. KDE Plasma and Windows.</span></div></li>
-    </ul>
-    <p class="reveal d2" style="margin-top:28px"><a class="btn ghost" href="wiki.html#game-overlay">How it works — in the wiki →</a></p>
+    <h2 class="reveal d1">What's <span class="grad">new</span></h2>
+    <div class="news">
+      <div class="new reveal d1"><i>🎮</i><h3>The game overlay</h3><p>Chat, Activity, the song and who's speaking in Discord over your game, just for you; clicks go through it.</p><a href="wiki.html#game-overlay">How it works →</a></div>
+      <div class="new reveal d2"><i>📺</i><h3>YouTube Live beside Twitch</h3><p>Stream to both as one stream: one chat, one title, one Discord announcement.</p><a href="wiki.html#connect-youtube">How to connect it →</a></div>
+      <div class="new reveal d3"><i>🇺🇦</i><h3>A voice you like</h3><p>HolosTTS with voices of your own, online voices with your own key, and effects chat asks for: <code>(demon)</code>, <code>(bonk)</code>.</p><a href="wiki.html#tts-engines">How it works →</a></div>
+      <div class="new reveal d1"><i>🍐</i><h3>YouTube Music without ads</h3><p>Requests play in your own Premium through Pear, and Windows gets game detection and the music mix.</p><a href="wiki.html#connect-pear">Connecting Pear →</a></div>
+    </div>
   </div>
 </section>
 
@@ -555,17 +468,8 @@
   <div class="wrap">
     <div class="kicker reveal">Everything</div>
     <h2 class="reveal d1">And a <span class="grad">whole lot more</span></h2>
-    <p class="lead2 reveal d2">Every feature is here because it was missed during a real stream.</p>
+    <p class="lead2 reveal d2">Besides what the tour shows — every feature is here because it was missed during a real stream.</p>
     <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-<!-- ============================================================ values -->
-<section style="padding-top:20px">
-  <div class="wrap values">
-    <div class="value reveal"><span class="big">🔒</span><b>Private</b><span>Everything runs locally. Sign-ins and keys are kept in your system's password store.</span></div>
-    <div class="value reveal d1"><span class="big">🌐</span><b>English and Ukrainian</b><span>The whole interface in either language, and voices that speak both.</span></div>
-    <div class="value reveal d2"><span class="big">🛡️</span><b>Safe for chat</b><span>Viewers' text never pings anyone on Discord and never breaks an overlay.</span></div>
   </div>
 </section>
 
@@ -579,8 +483,7 @@
     <p class="lead2 reveal d2" id="dlLead">A free download for Windows and Linux. For Homin to work you need a licence key for your Twitch channel.</p>
     <div class="reveal d2" style="margin:-20px 0 40px">
       <a class="btn" href="https://homin-keys.veekk.workers.dev">🔑 Get a key</a>
-      <p class="dl-note" style="margin-top:12px">Homin is free; the key is a thank-you for a donation. Give any amount to a fundraiser for the unit
-        of my friend who is at war, and your key appears on the page within a minute or two. <a href="wiki.html#start-key">How it works</a>. Questions, help and ideas: the <a href="https://discord.gg/DeR2tQT5Mc" rel="noopener">Discord community</a>.</p>
+      <p class="dl-note" style="margin-top:12px">Homin is free; the key is a thank-you for a donation of any amount to a fundraiser for the unit of my friend who is at war. It appears on the page within a minute or two. <a href="wiki.html#start-key">How it works</a>.</p>
     </div>
     <div class="dl">
       <div class="os reveal">
@@ -589,9 +492,7 @@
           <a class="btn" data-kind="windows-setup" href="https://github.com/veekk/homin-site/releases">Installer <small>.exe</small></a>
           <a class="btn ghost" data-kind="windows-portable" href="https://github.com/veekk/homin-site/releases">Portable <small>.zip</small></a>
         </div>
-        <p>The installer isn't signed, so Windows warns about an unknown publisher: click
-          “More info” › “Run anyway”. Install a new version over the old one — your settings stay.</p>
-        <p>Did Windows Defender or your browser block the file? <a href="wiki.html#install-blocked">How to check it and what to do</a>.</p>
+        <p>The installer isn't signed, so Windows warns: click “More info” › “Run anyway”. A new version installs over the old one, your settings stay. <a href="wiki.html#install-blocked">File blocked?</a></p>
       </div>
       <div class="os reveal d1">
         <h3><span class="big">🐧</span>Linux</h3>
@@ -599,12 +500,11 @@
           <a class="btn" data-kind="linux-appimage" href="https://github.com/veekk/homin-site/releases">AppImage <small>x86_64</small></a>
           <a class="btn ghost" data-kind="linux-tar" href="https://github.com/veekk/homin-site/releases">Folder archive <small>.tar.gz</small></a>
         </div>
-        <p>The AppImage runs right away: <code>chmod +x Homin-*.AppImage</code>, then open it.
-          Unpack the archive anywhere and run <code>homin</code>.</p>
+        <p><code>chmod +x Homin-*.AppImage</code> and open it, or unpack the archive anywhere and run <code>homin</code>.</p>
       </div>
     </div>
-    <div class="exp reveal" id="dlExperimental" hidden>
-      <h3>🧪 Experimental version <span class="grad" id="expVersion"></span></h3>
+    <details class="exp reveal" id="dlExperimental" hidden>
+      <summary><h3>🧪 Experimental version <span class="grad" id="expVersion"></span></h3></summary>
       <p>A newer build, still being tried on real PCs and waiting for Microsoft's review for Windows Defender. For those who want the new things first and will say in <a href="https://discord.gg/DeR2tQT5Mc" rel="noopener">Discord</a> when something is wrong. To keep getting them, pick Settings › Updates › Updates channel › Experimental in Homin.</p>
       <div class="files">
         <a class="btn ghost" data-exp="windows-setup" href="https://github.com/veekk/homin-site/releases">Windows: installer <small>.exe</small></a>
@@ -614,7 +514,7 @@
         <a class="btn ghost" data-mac="1.0.0rc25" href="https://github.com/veekk/homin-site/releases/download/v1.0.0rc25/Homin-1.0.0rc25-macos-arm64.dmg" download>macOS: test build <small>Apple Silicon · .dmg · 66 MB</small></a>
       </div>
       <p data-mac="1.0.0rc25">The Mac build is a test: not yet tried on a real Mac and not signed by Apple, so the first time right-click Homin › Open. A Mac isn't offered updates yet.</p>
-    </div>
+    </details>
     <p class="dl-note reveal">Homin tells you itself when a new version is out (Settings › Updates).
       Every version, what's new and the SHA-256 checksums are on the <a href="https://github.com/veekk/homin-site/releases">releases page</a>.</p>
   </div>
@@ -629,7 +529,6 @@
     <p class="reveal d2">A dark, OLED or light theme, the tray, moving your settings over, and a wizard that walks you through Twitch, OBS, overlays and text to speech.</p>
     <div class="reveal d3" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <a class="btn" href="wiki.html">Wiki: all the details →</a>
-      <a class="btn ghost" href="#top">↑ Back to top</a>
     </div>
     <div class="req reveal">You need: Windows or Linux, OBS Studio, a Twitch account. Spotify Premium for songs from Spotify.
       Polls, predictions, ads and channel points are given by Twitch to affiliates and partners.</div>
@@ -740,16 +639,6 @@ function nextToast() {
   }, 450);
 }
 nextToast(); setInterval(nextToast, 2800);
-
-// ---------- six apps fly into one
-const merge = $("#merge");
-merge.querySelectorAll(".app").forEach((a, i) => {
-  a.style.setProperty("--a", `${i * 60 - 90}deg`);
-  a.style.transitionDelay = `${i * .08}s`;
-});
-new IntersectionObserver((es, o) => es.forEach(e => {
-  if (e.isIntersecting) { setTimeout(() => merge.classList.add("in"), 400); o.disconnect(); }
-}), { threshold: .5 }).observe(merge);
 
 // ---------- the tour
 const tour = [
@@ -939,26 +828,14 @@ document.querySelectorAll("[data-ev]").forEach(b => b.onclick = () => events[b.d
 
 // ---------- the feature grid, lit where the pointer is
 const feats = [
-  ["i-control", "Control Center", "Chat, the stream preview, OBS buttons and events on one screen, arranged your way."],
-  ["i-voice", "Text to speech", "Chat and redeems read aloud, in English or Ukrainian, with effects."],
-  ["i-music", "Music", "YouTube, Spotify and files in one queue."],
-  ["i-gift", "Redeems", "Sounds, GIFs, videos and full-screen effects."],
-  ["i-bell", "Channel events", "An alert, a voice and a script for each event."],
-  ["i-layers", "Overlays", "Chat, music, the queue, a countdown — into OBS in one click."],
-  ["i-layers", "Game overlay", "Status, chat, the song and Discord voice over your game — just for you."],
-  ["i-obs", "OBS control", "Scenes, sources with the mouse, filters, the mixer, recording."],
-  ["i-discord", "Discord", "Announcements, clips, a voice overlay, mic and headphones."],
-  ["i-bot", "Chat bot", "Commands, timers, quotes, giveaways."],
   ["i-clip", "Clips and raids", "A moment in one click. Finding a channel to raid."],
   ["i-code", "Scripts", "Your own code on a redeem, command or event."],
-  ["i-wand", "Setup wizard", "Twitch, OBS, overlays and voice — step by step."],
-  ["i-deck", "Deck and phone", "OpenDeck and a phone on the same network."],
   ["i-move", "Bring from other apps", "Commands and redeems from other bots in a few clicks."],
   ["i-train", "Hype Train and goals", "The level and contributions on an overlay."],
   ["i-count", "Counters", "Deaths, cups of tea — from a key or from chat."],
-  ["i-control", "YouTube Live", "Its chat, Super Chats and title beside Twitch's, as one stream."],
-  ["i-music", "YouTube Music in Pear", "YouTube requests in your own Premium, without ads."],
-  ["i-wand", "Set up for the game (Linux, Windows)", "A game starts — its category, title and layout in one click."],
+  ["i-bell", "Countdowns", "Starting soon, Be right back and Ending soon, with the scene switched at zero."],
+  ["i-layers", "Layouts", "Sources, the scene and overlay looks saved together and applied in one go."],
+  ["i-obs", "Stream health", "Warnings about dropped frames, lag, bitrate and disk space."],
 ];
 const grid = $("#grid");
 feats.forEach(([icon, h, p], i) => {
