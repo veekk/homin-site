@@ -770,7 +770,8 @@ sudo modprobe v4l2loopback</code></pre>
       “stream starting” rules happen once, and a platform dropping for a moment doesn't end it. A stream on YouTube alone counts too.</li>
     <li><b>Its chat</b> is in Homin's chat, TTS and the chat overlay next to Twitch's, each message with its platform's icon once
       two are connected. A YouTube message's Reply, Delete, Timeout and Ban act on YouTube (a ban asks first), and
-      <span class="ui">TTS for this viewer…</span> keeps a voice for them as on Twitch.</li>
+      <span class="ui">TTS for this viewer…</span> keeps a voice for them as on Twitch. YouTube's emojis show as pictures; the
+      channel's member emojis too, once found on the broadcast's public chat page.</li>
     <li><b>Homin in YouTube's chat</b> on the card ticks what Homin writes there by itself: the chat bot's answers, timed messages and ad notices,
       redeems' messages, giveaways, what you type. All start off: a message costs 20 of the day's units (a timeout or ban 200), and Homin stops
       writing at 1,500 left so the chat keeps being read. With two platforms, a button by the chat's input picks where what you type goes.</li>
@@ -1594,7 +1595,8 @@ sudo modprobe v4l2loopback</code></pre>
     that can be installed, each in three lines — what it is good at (✓), what to know before choosing it (–) and how much room it takes on the disk and in memory. Installing is one button,
     no Git; a freshly installed engine becomes the current one at once (StyleTTS2, once it has voices). Reinstalling, another StyleTTS2
     build and <span class="ui">Remove</span> are under <span class="ui">Details</span>; the current one can be removed too, and then
-    Homin moves to another ready one. Only one engine is in memory: the one you switched from frees it at once.</p>
+    Homin moves to another ready one. Only one engine is in memory: the one you switched from frees it at once. Engine settings ›
+    <span class="ui">Engines kept loaded at once</span> at two or three lets viewers' own voices come from other engines.</p>
   <div class="table"><table>
     <tr><th>Engine</th><th>Worth knowing</th></tr>
     <tr><td><b>Supertonic 3</b></td><td class="wrap">Ten voices, each speaking 31 languages, so one voice reads chat in Ukrainian and
@@ -1612,7 +1614,7 @@ sudo modprobe v4l2loopback</code></pre>
       your own. For example, the <a href="https://huggingface.co/spaces/patriotyk/styletts2-ukrainian">styletts2-ukrainian</a>
       page (MIT) holds over thirty Ukrainian voices: paste its address. On NVIDIA it takes about 1.15 GB of video memory, with <span class="ui">Half precision on the GPU</span> about 0.85 GB.</td></tr>
     <tr><td><b>RAD-TTS++</b></td><td class="wrap">Ukrainian, in one button, on the CPU: three voices — Tetiana, Mykyta and Lada (a newer model of
-      Piper's <code>uk_UA-ukrainian_tts</code> voice, 44.1 kHz). A chat line in well under a second; about 2.5 GB. It reads
+      Piper's <code>uk_UA-ukrainian_tts</code> voice, 44.1 kHz). A chat line in well under a second; about 1.1 GB. It reads
       Ukrainian letters (English <a href="#tts-engines">in Ukrainian letters</a>) and evens out the volume. <code>+</code> after a vowel in an alias marks the stress: <code>замо+к</code>.</td></tr>
     <tr><td><b>HolosTTS</b></td><td class="wrap">Ukrainian, one button, on the processor: 26 voices (Female 1–10, Male 1–16). Your own
       voices are under Voices: from one or more recordings of a person (several are averaged, which often sounds best) or by mixing
@@ -1668,7 +1670,7 @@ sudo modprobe v4l2loopback</code></pre>
       the usual voice. The <code>!effects</code> and <code>!sounds</code> commands (Chat Bot) tell chat which tags there are.</li>
     <li><span class="ui">Sound tags</span> — <code>(bonk)</code> plays a sound you added between the words, through the TTS source in OBS.</li>
     <li>Redeems: the <span class="ui">TTS Message</span> action has its own effect (or <span class="ui">Random</span>) and a
-      <span class="ui">Read effect tags</span> switch; the <span class="ui">TTS Voice Effect</span> action puts all of TTS, the viewer who
+      <span class="ui">Read effect tags</span> switch (with <span class="ui">Tags it reads</span>, read even while chat's tags are off); the <span class="ui">TTS Voice Effect</span> action puts all of TTS, the viewer who
       redeemed it, or the <code>@viewer</code> named in the message (a curse) in an effect for 1–60 minutes. Redeems are paid for with
       points, so who and the cooldown don't apply to them.</li>
   </ul>
@@ -1680,7 +1682,7 @@ sudo modprobe v4l2loopback</code></pre>
       delete; <span class="ui">Edit as text</span> — lines of <code>original = how to read it</code>, to paste many.
       Name aliases apply to <code>@name</code> in mentions and replies too.</li>
     <li><b>One viewer:</b> right-click in chat › <span class="ui">TTS for this viewer…</span> (or <span class="ui">TTS…</span> on the
-      viewer card) — how their name is said, their own voice, their effect (or <span class="ui">Random</span>) and whether to skip
+      viewer card) — how their name is said, their own voice (from another installed engine too, when more than one is kept loaded), their effect (or <span class="ui">Random</span>) and whether to skip
       them; <span class="ui">Hear it</span> plays all of it before you save. Their effect reads their chat and the TTS redeems they pay
       for; a tag in the message or a curse still wins. Viewers can set their name themselves with the <code>!ttsname</code> command
       (Chat Bot).</li>
@@ -2233,7 +2235,8 @@ curl -H "Authorization: Bearer TOKEN" http://127.0.0.1:9863/api/deck/state
     <li><b>Windows:</b> <span class="ui">Download and install</span> fetches the new version in the background (with its progress and
       <span class="ui">Cancel</span>) and keeps it only when its checksum matches the signed file. <span class="ui">Restart and
       install</span> then closes Homin, puts the new version in place (settings and data stay) and opens it again; a portable copy swaps
-      its folder and puts the old one back if anything fails. During a stream it asks first: the stream goes on in OBS, but chat, alerts
+      its folder, carries over files you added to it (one clashing with the new version's goes to <code>Set aside by updates</code>)
+      and puts the old one back if anything fails. During a stream it asks first: the stream goes on in OBS, but chat, alerts
       and TTS pause for the minute Homin is away. Linux has <span class="ui">Download</span>.</li>
     <li><span class="ui">Updates channel</span>: <span class="ui">Stable</span> (the default) gets a build only after it was tried on
       real PCs and cleared by Microsoft's review for Windows Defender; <span class="ui">Experimental</span> gets each one as soon as it is
