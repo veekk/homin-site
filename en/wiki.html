@@ -384,7 +384,7 @@ sudo modprobe v4l2loopback</code></pre>
     (follows, subs, bits, redeems) Twitch gives only to the channel's owner — the card says which are missing.</p>
   <div class="note warn"><b>Make rewards in Homin</b>
     Twitch lets an app refund points only for rewards that the same app made. So make them on the
-    <span class="ui">Redeems</span> page with <span class="ui">Create on Twitch</span>, not in Twitch's dashboard.
+    <span class="ui">Redeems</span> page (switched on, a reward goes on Twitch by itself), not in Twitch's dashboard.
     Another app's reward can be <a href="#redeems-twitch">moved to Homin</a>.</div>
   <div class="note"><b>A new feature asks you to sign in again?</b>
     Some features (shoutouts, polls, the ad schedule, clips from the past broadcast, chat modes, AutoMod, Hype Train) need new
@@ -1194,8 +1194,8 @@ sudo modprobe v4l2loopback</code></pre>
   <div class="topic">
   <h3 id="songs-on">How to turn them on</h3>
   <ol class="steps">
-    <li>On the <span class="ui">Redeems</span> page pick <span class="ui">Song Request</span> (made on the first
-      start) and click <span class="ui">Create on Twitch</span>. Set your price.</li>
+    <li>On the <span class="ui">Redeems</span> page: <span class="ui">New…</span> › <span class="ui">Ready-made</span> ›
+      <span class="ui">Song Request</span>. Set your price and switch it on: the reward goes on Twitch.</li>
     <li>A viewer picks the reward and writes a YouTube or Spotify link (if set up) or just a song's name.</li>
     <li>Homin checks the request, queues it and answers in chat. If it doesn't fit (too long, already queued, too soon) the points are refunded.</li>
   </ol>
@@ -1405,24 +1405,40 @@ sudo modprobe v4l2loopback</code></pre>
 <!-- ============================================================ redeems -->
 <article id="redeems">
   <h2>Redeems and effects</h2>
-  <p>Each rule ties a channel points reward to a list of actions that run in turn.</p>
-  <figure><img src="redeems.png" alt="The Redeems page" loading="lazy"><figcaption>Rules on the left, the one picked in the middle, actions, media and history on the right</figcaption></figure>
+  <p>Each rule ties a channel points reward to a list of actions that run in turn. An <b>automation</b> is a rule with no
+    reward: its actions run on a channel event, the stream starting or ending, a key, a game or a chat command.</p>
+  <figure><img src="redeems.png" alt="The Redeems page" loading="lazy"><figcaption>Rules on the left, the one picked on the right: what viewers see, actions, limits</figcaption></figure>
   <div class="topic">
   <h3 id="redeems-rules">Rules</h3>
   <ul>
-    <li><b>On the left</b> — your rules. On the first start there are seven examples: song request, priority request, skip
-      song, a TTS message and three effects. <b>+</b> adds an empty rule or a copy of an example. Drag by the dots to reorder.</li>
-    <li><b>In the middle</b> — the rule picked. The actions first; the <span class="ui">Reward</span> (Twitch, the price,
-      <span class="ui">Create on Twitch</span>) and <span class="ui">Conditions</span> (cooldowns, limits per stream, required text,
-      refunds) sections are folded into a summary line — “500 points · Song Request · on Twitch”.
-      <span class="ui">Test Redeem</span> runs it without spending points.</li>
-    <li><span class="ui">Started by</span> — what else starts the rule besides a reward: a chat command, a channel event, the stream
-      starting or ending, a key of its own, or (Linux, Windows) <span class="ui">A game starts or closes</span> — any game, or one picked from the
-      installed and played ones; <code>{game}</code> is its name, <code>{minutes}</code> how long it was played. A rule without a reward
-      is an automation.</li>
-    <li><b>On the right</b> — the actions: sounds, pictures, GIFs, videos, full-screen effects, TTS, messages to chat and Discord, webhooks,
-      scripts, steps in OBS and the player. <span class="ui">Set Category / Title</span> sets the Twitch category (searched, or the game's
-      own) and the title, with variables. <span class="ui">Media</span> is the file library, <span class="ui">History</span> who picked what.</li>
+    <li><b>On the left</b> — your rules, the rewards first, then the automations. <span class="ui">New…</span> at the top has four
+      tabs: <span class="ui">Ready-made</span> (song requests, TTS, effects on screen, a death counter…; ▶ plays one on the
+      overlay without adding it), a <span class="ui">Reward</span> from scratch (its name, price and what happens first), an
+      <span class="ui">Automation</span> (what starts it) and <span class="ui">From your channel</span> (rewards on Twitch that
+      nothing answers yet, each with <span class="ui">Use</span>). Everything new starts switched off. Drag by the dots to
+      reorder; a rule's row says what it still needs. The clock at the bottom opens the <span class="ui">Redeem history</span>.</li>
+    <li><b>On the right</b> — the rule picked. The switch by its title is saved at once: a reward switched on goes on your
+      channel (the first time Homin creates it on Twitch, or links the one that already has its name), and off hides it from
+      viewers. Under the title: where the rule stands and what it still needs (an OBS source, a file, a key, the overlay not
+      open in OBS…), each with the button that fixes it. Above both columns, what the whole page needs: Twitch not
+      connected, a channel without channel points, the redeems overlay.</li>
+    <li>Then, for a reward: <span class="ui">What viewers see</span> (the cost, colour, description, <span class="ui">Viewer
+      writes a message</span> — on by itself when an action reads the message), <span class="ui">Actions</span>,
+      <span class="ui">Limits</span> (cooldowns, limits per stream and per viewer; refunds, the message pattern, blocked viewers
+      and the rejection message under <span class="ui">Other settings</span>) and <span class="ui">Also starts when</span>. An
+      automation starts with <span class="ui">Starts when</span>.</li>
+    <li><span class="ui">Starts when</span> — a channel event, the stream starting or ending, a key of its own,
+      <span class="ui">A game starts or closes</span> (any game, or one picked from the installed and played ones;
+      <code>{game}</code> is its name, <code>{minutes}</code> how long it was played) or <span class="ui">Chat command…</span>,
+      which opens the Chat Bot with the command ready.</li>
+    <li>Changes save themselves: there is no Save. <span class="ui">Test Redeem</span> at the foot runs it without spending
+      points, with a viewer's message you type; the result stays under it. The ⋯ menu by the switch:
+      <span class="ui">Duplicate</span>, <span class="ui">Set icon on Twitch…</span>, <span class="ui">Rewards on Twitch…</span>,
+      <span class="ui">Redeems overlay settings…</span>, <span class="ui">Delete…</span> (a reward Homin made can go from Twitch
+      too).</li>
+    <li><span class="ui">Add Action</span> opens a search of the actions: sounds, pictures, GIFs, videos, full-screen effects,
+      TTS, messages to chat and Discord, webhooks, scripts, steps in OBS and the player. <span class="ui">Set Category /
+      Title</span> sets the Twitch category (searched, or the game's own) and the title, with variables.</li>
   </ul>
   </div>
   <div class="topic">
@@ -1430,11 +1446,11 @@ sudo modprobe v4l2loopback</code></pre>
   <ul>
     <li>Numbers are sliders with a field for the exact value and units (%, s, °); a direction is a small dial; colours are swatches or
       a palette; OBS scenes and sources come from a list. Only what matters shows.</li>
-    <li>A picture or sound shows as a thumbnail or a play button; <span class="ui">Library…</span> offers only the type needed.
+    <li>A picture or sound shows as a thumbnail or a play button; picking a file opens the media library with only the type needed.
       A click on a variable inserts it at the cursor.</li>
     <li><b>Placing with the mouse:</b> with the <span class="ui">Custom</span> position a small 16:9 screen shows where and how big the
       picture or video will be. Drag it, and its corner to resize; it snaps to the middle lines.</li>
-    <li>Actions are dragged by the dots; ▶ tries just that action as it is in the editor, even unsaved (without cooldowns or history);
+    <li>Actions are dragged by the dots; ▶ tries just that action as it is in the editor (without cooldowns or history);
       <span class="ui">Duplicate</span> copies it below. The same is in the right-click menu.</li>
     <li>Texts take variables: <code>{user}</code> — who redeemed, <code>{message}</code> — what they wrote, <code>{reward}</code>, <code>{amount}</code>.</li>
   </ul>
@@ -1959,8 +1975,8 @@ curl -H "Authorization: Bearer TOKEN" http://127.0.0.1:9863/api/deck/state
   </div>
   <div class="topic">
   <h3 id="trouble-refund">Points aren't refunded</h3>
-  <p>Twitch refunds points only for rewards made by this app. Make the reward again with
-    <span class="ui">Create on Twitch</span>, or take another app's over: <span class="ui">Rewards on Twitch</span> ›
+  <p>Twitch refunds points only for rewards made by this app. Make the reward again on the
+    <span class="ui">Redeems</span> page (switched on, it goes on Twitch by itself), or take another app's over: <span class="ui">Rewards on Twitch</span> ›
     <span class="ui">Move to Homin</span>.</p>
   </div>
   <div class="topic">
